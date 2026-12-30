@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonico Auto Car (demonstração)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Toque na luz que acendeu no painel e chame a oficina. Demonstração de site para a Tonico Auto Car, em Macapá. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--t:#dfe7ea;--l:#b9f2d0;--am:#ffb21a;--ve:#ff4336}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#22282b;color:var(--t);font:500 17px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
+p,h1,h2{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}h1,h2{font-weight:700;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aviso{font-size:14px;text-align:center;padding:8px 20px;background:#0c0e0f}
+.vidro{height:clamp(150px,24vh,250px);background:linear-gradient(#7cc4e4,#dff1ee 72%,#58655a 72%,#3d4841);position:relative;overflow:hidden}
+.vidro svg{position:absolute;inset:0;width:100%;height:100%}
+.vidro b{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#15191b;color:#fff;border-radius:12px;padding:9px 24px;font-size:20px;white-space:nowrap}
+.painel{background:linear-gradient(#2f373b,#14181a 90px);border-radius:50% 50% 0 0/70px 70px 0 0;margin-top:-44px;position:relative;padding:52px max(3vw,14px) 44px}
+.painel h1{text-align:center;font-size:clamp(28px,4vw,50px);margin-bottom:22px;padding-inline:8vw}
+.inst{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center}
+.rel{width:100%;max-width:290px;justify-self:center;display:block}.rel .ag{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:120px 120px}
+.lz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lz button{border:0;border-radius:12px;background:#0b0e0f;padding:12px 4px 10px;font-size:15px;line-height:1.15;color:#8d999e;display:grid;justify-items:center;gap:6px;min-height:92px;align-content:center}
+.lz svg{width:42px;height:42px;fill:none;stroke:#48545a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lz [aria-pressed=true]{color:#fff;background:#1b1512}.lz [aria-pressed=true] svg{stroke:var(--k);filter:drop-shadow(0 0 7px var(--k))}
+.lcd{background:var(--l);color:#0c2a19;border-radius:10px;padding:16px 20px;margin-top:12px;box-shadow:inset 0 3px 10px #0a3a2055;min-height:112px}
+.lcd b{display:block;font-size:20px;line-height:1.25}
+.cons{background:#14181a;padding:4px max(3vw,14px) 60px}.cons>div{max-width:1180px;margin:auto;background:#262d31;border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.cons h2{grid-column:1/-1;font-size:28px}label{display:block;margin-bottom:6px}
+select,input{width:100%;min-height:52px;font:inherit;color:#fff;background:#0b0e0f;border:2px solid #48545a;border-radius:10px;padding:8px 14px}
+.part{display:flex;align-items:center;gap:18px;color:#fff;font-weight:700;text-decoration:none;font-size:19px;line-height:1.2}
+.part i{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6a55,#b3170d 70%);border:7px solid #cfd8dc;box-shadow:0 5px 14px #000a;display:grid;place-items:center;font:700 15px/1.05 "Chakra Petch";text-align:center}
+.placa{background:#22282b;padding:60px max(4vw,18px) 40px;display:flex;flex-wrap:wrap;gap:30px 60px;align-items:center;justify-content:center}
+.plc{background:#fff;color:#111;border:5px solid #111;border-radius:14px;overflow:hidden;text-align:center;width:min(420px,100%)}
+.plc span{display:block;background:#1041a8;color:#fff;font-size:17px;padding:4px}.plc strong{display:block;font-size:clamp(46px,9vw,74px);line-height:1.15;letter-spacing:.03em}
+.placa p{font-size:19px}.nt{font-size:14px;color:#aab6ba;text-align:center;padding:0 20px 34px;max-width:86ch;margin:auto}
+@media(max-width:860px){.inst{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meio{grid-column:1/-1;grid-row:1}.rel{max-width:190px}.cons>div{grid-template-columns:minmax(0,1fr);padding:22px}.painel h1{padding-inline:4vw}}
+@media(max-width:420px){.lz button{font-size:13px}.lz svg{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Tonico Auto Car.</p>
+<div class="vidro"><svg viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180Q80 120 170 168T380 160T610 172T830 158T1040 170T1200 150V184H0Z" fill="#2f7d4d"/><path d="M0 180H1200V250H0Z" fill="#454d50"/><path d="M590 184H610L628 250H572Z" fill="#ffd24a"/><path d="M0 180H1200V186H0Z" fill="#6f7c74"/></svg><b>Tonico Auto Car</b></div>
+<main>
+<section class="painel"><h1>Qual luz acendeu no painel?</h1><div class="inst">
+<svg class="rel" viewBox="0 0 240 240" aria-hidden="true" id="g1"></svg>
+<div class="meio"><div class="lz" id="l"></div><div class="lcd" id="d" aria-live="polite"></div></div>
+<svg class="rel" viewBox="0 0 240 240" aria-hidden="true" id="g2"></svg></div></section>
+<section class="cons"><div><h2>Conte mais e dê a partida</h2>
+<div><label for="c">Carro e ano</label><input id="c" placeholder="Exemplo: Gol 2015"></div>
+<div><label for="s">Percebeu mais alguma coisa?</label><select id="s"><option value="">Só a luz</option><option>Barulho ao frear</option><option>Barulho na suspensão</option><option>Motor falhando</option><option>Vazamento embaixo do carro</option><option>Carro não liga</option></select></div>
+<a class="part" id="z" target="_blank" rel="noopener"><i>LIGAR<br>ZAP</i>Mandar para a oficina no WhatsApp</a></div></section>
+</main>
+<footer><div class="placa"><div class="plc"><span>MACAPÁ, AP</span><strong>TONICO</strong></div><p>Rua Liberdade, 468<br>Renascer, Macapá<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Liberdade+468+Renascer+Macap%C3%A1+AP">Abrir no mapa</a></p></div>
+<p class="nt">As orientações são gerais e não substituem o manual do carro nem a avaliação do mecânico. Serviços, fotos e horário serão os que vocês enviarem. Demonstração sem vínculo com a oficina, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),V='#ff4336',A='#ffb21a';
+const L=[
+['Óleo',V,'<path d="M4 22h8l4 4h12l12-8-8 18H14V26M18 26v-5h8v5M14 21h16"/><path d="M42 28q3 5 0 6q-3-1 0-6"/>','Pressão do óleo','Pare em local seguro e desligue o motor.'],
+['Motor',A,'<path d="M10 18h6l4-5h12v5h5v5h5v-4h3v16h-3v-4h-5v6H18l-4-5h-4zM5 20v12M20 9h10"/>','Injeção eletrônica','Evite forçar o carro e marque um diagnóstico. Se piscar, pare.'],
+['Bateria',V,'<path d="M6 14h36v24H6zM12 14V9h7v5M29 14V9h7v5M12 26h8M28 26h8M32 22v8"/>','Carga da bateria','O carro pode apagar. Venha logo ou chame a oficina.'],
+['Temperatura',V,'<path d="M24 6v22M24 10h8M24 17h8M6 38q5-5 9 0t9 0t9 0t9 0"/><circle cx="24" cy="31" r="5"/>','Motor quente','Pare e desligue. Não abra o reservatório com o motor quente.'],
+['Freio',V,'<circle cx="24" cy="24" r="13"/><path d="M7 12q-6 12 0 24M41 12q6 12 0 24M24 16v10M24 31v1"/>','Sistema de freio','Veja se o freio de mão está solto. Se continuar acesa, não rode.'],
+['ABS',A,'<circle cx="24" cy="24" r="14"/><path d="M6 12q-6 12 0 24M42 12q6 12 0 24M15 29l3-10 3 10M16 26h4M24 19v10h3q3-2 0-5q3-3 0-5zM36 20q-4-2-4 1t4 3t-4 4"/>','Freio ABS','O freio comum costuma funcionar, mas a roda pode travar. Marque a revisão.'],
+['Pneu',A,'<path d="M12 38Q2 22 14 10M36 38Q46 22 34 10M12 38h24M16 38v4M24 38v4M32 38v4M24 16v12M24 33v1"/>','Pressão do pneu','Calibre assim que puder e veja se há furo.'],
+['Nenhuma','#46d483','<path d="M10 25l10 10L39 14"/>','Nenhuma luz acesa','Pode ser hora da revisão. Conte abaixo o que percebeu.']];
+let k=1;
+function relogio(nm,un,n){let s='<circle cx="120" cy="120" r="116" fill="#0a0c0d"/><circle cx="120" cy="120" r="108" fill="none" stroke="#5b686e" stroke-width="4"/>';for(let i=0;i<=n;i++){const a=(135+270/n*i)*Math.PI/180,q=i/n>.8;s+=`<path d="M${120+96*Math.cos(a)} ${120+96*Math.sin(a)}L${120+80*Math.cos(a)} ${120+80*Math.sin(a)}" stroke="${q?V:'#dfe7ea'}" stroke-width="5"/><text x="${120+62*Math.cos(a)}" y="${126+62*Math.sin(a)}" fill="#dfe7ea" font-size="17" text-anchor="middle" font-family="Chakra Petch,sans-serif">${un==='km/h'?i*30:i}</text>`}
+return s+`<text x="120" y="196" fill="#9aa8ad" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">${nm}</text><g class="ag"><path d="M116 134L120 34L124 134Z" fill="#ff7a1f"/></g><circle cx="120" cy="120" r="13" fill="#cfd8dc"/>`}
+$('g1').innerHTML=relogio('x1000 rpm','rpm',7);$('g2').innerHTML=relogio('km/h','km/h',7);
+$('l').innerHTML=L.map((x,i)=>`<button type="button" data-i="${i}" style="--k:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${x[2]}</svg>${x[0]}</button>`).join('');
+function pinta(){const x=L[k];[...$('l').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  $('d').innerHTML=`<b>${x[3]}</b>${x[4]}`;const para=x[1]===V;
+  $('g1').querySelector('.ag').style.transform=`rotate(${para?-135:-90}deg)`;$('g2').querySelector('.ag').style.transform=`rotate(${para?-135:k===7?0:-60}deg)`;
+  const c=$('c').value.trim(),s=$('s').value;
+  $('z').href='https://wa.me/5596991643835?text='+encodeURIComponent('Olá! '+(k===7?'Quero uma revisão.':'Acendeu a luz no painel: '+x[3].toLowerCase()+'.')+(c?'\nCarro: '+c:'')+(s?'\nTambém percebi: '+s.toLowerCase():'')+'\nQuando posso levar?')}
+$('l').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;pinta()}};$('c').oninput=pinta;$('s').onchange=pinta;pinta();
+}
+</script>
+</body>
+</html>
