@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapa em Brasa (demonstração)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Costela assada por 12 horas em Varginha. Demonstração de site para a Chapa em Brasa. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--n:#140705;--b:#ffede0;--f:#ff5a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--n);color:var(--b);font:400 18px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.g{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.9;margin:0;text-transform:uppercase}
+h2{line-height:1.04}p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aviso{font-size:14px;text-align:center;padding:8px 20px;color:#d9b7a6}
+.forno{position:relative;min-height:min(860px,calc(100vh - 38px));display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#140705 30%,color-mix(in srgb,#ff4a12 calc(var(--h)*7%),#2a0c06))}
+.forno header{padding:18px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.forno header b{font:800 27px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.hora{position:absolute;inset:60px 0 auto;text-align:center;font-size:clamp(190px,40vw,520px);line-height:.8;color:#43150b;font-variant-numeric:tabular-nums;pointer-events:none}
+.carne{position:relative;flex:1;display:grid;place-items:end center;min-height:320px}
+.carne svg{width:min(860px,112vw);max-width:none;display:block;overflow:visible}
+.ctrl{position:relative;background:var(--n);padding:26px max(4vw,20px) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;align-items:center}
+.ctrl h1{font-size:clamp(44px,6vw,84px)}
+.ctrl label{display:block;font-weight:600;margin-bottom:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#e6808a,#a8432a 45%,#5b230f 85%,#ff5a1f)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#e6808a,#a8432a 45%,#5b230f 85%,#ff5a1f)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:#fff;border:8px solid var(--f)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:8px solid var(--f)}
+.gente{background:var(--f);color:var(--n);padding:64px max(4vw,20px)}
+.gente h2{font-size:clamp(44px,7.4vw,112px)}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:30px 0}
+.num button{border:0;background:#ff8557;color:var(--n);font:800 clamp(80px,17vw,230px)/.95 "Big Shoulders Display",sans-serif;padding:8px 0 14px}
+.num button[aria-pressed=true]{background:var(--n);color:#fff}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center;font-size:20px}
+.res .g{font-size:clamp(54px,8vw,104px);white-space:nowrap}
+.extra{padding:64px max(4vw,20px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.extra h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:20px}
+.linha{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;border:0;border-bottom:1px solid #5b2a1c;background:none;text-align:left;font-size:20px}
+.linha::after{content:"+";font:800 34px/1 "Big Shoulders Display",sans-serif;color:var(--f)}
+.linha[aria-pressed=true]{color:#ffb08a;font-weight:600}.linha[aria-pressed=true]::after{content:"no pedido";font:600 15px/1 "Instrument Sans",sans-serif}
+.ped{display:inline-block;background:#fff;color:var(--n);font-weight:600;font-size:20px;text-decoration:none;padding:16px 28px;margin-top:26px}
+.hr{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0}
+.hr i{height:16px;background:#3b1610;position:relative;display:block}.hr i::before{content:"";position:absolute;inset:0 auto 0 calc((10 - 8)/10*100%);width:var(--w);background:var(--f)}
+.hr.hj{color:#ffb08a;font-weight:600}.hr span:last-child{text-align:right;white-space:nowrap;font-size:16px}
+footer{padding:28px max(4vw,20px) 44px;font-size:15px;color:#d9b7a6;max-width:80ch}
+@media(max-width:760px){.ctrl,.extra,.res{grid-template-columns:minmax(0,1fr)}.carne{min-height:270px}.forno{min-height:0}.hora{top:74px}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Chapa em Brasa.</p>
+<section class="forno" id="forno" style="--h:12">
+<header><b>Chapa em Brasa</b><span id="st"></span></header>
+<div class="hora g" id="hora" aria-hidden="true">12h</div>
+<div class="carne"><svg viewBox="0 0 860 440" role="img" aria-label="Peça de costela assando">
+<g id="fumo" fill="none" stroke="#ffd9c2" stroke-width="15" stroke-linecap="round"><path d="M300 140Q262 104 300 68T300 0"/><path d="M430 116Q392 80 430 44T430-24"/><path d="M560 140Q522 104 560 68T560 0"/></g>
+<path id="c1" d="M120 372Q84 250 210 226Q250 150 360 176Q470 130 540 178Q690 170 716 268Q772 300 740 372Z"/>
+<path d="M560 180Q690 172 716 268Q772 300 740 372H600Q670 270 560 180Z" fill="#000" opacity=".28"/>
+<path id="c2" d="M160 320Q166 262 232 254Q280 190 366 212" fill="none" stroke-width="20" stroke-linecap="round"/>
+<g id="mk" stroke="#1d0703" stroke-width="13" stroke-linecap="round"><path d="M290 250l54 40M390 232l58 42M494 232l56 42M592 254l46 36"/></g>
+<g fill="#f7e5cf"><rect x="196" y="318" width="46" height="88" rx="21"/><rect x="304" y="326" width="46" height="88" rx="21"/><rect x="412" y="328" width="46" height="88" rx="21"/><rect x="520" y="326" width="46" height="88" rx="21"/><rect x="628" y="318" width="46" height="88" rx="21"/></g>
+<path d="M40 400H820V424H40Z" fill="#0a0302"/><path d="M40 400H820V406H40Z" fill="#6b3426"/></svg></div>
+<div class="ctrl"><h1 id="fase">No ponto de servir</h1><div><label for="r">Arraste e veja a costela assar</label><input id="r" type="range" min="0" max="12" step="1" value="12"></div></div>
+</section>
+<section class="gente"><h2>Quantas pessoas vão comer?</h2><div class="num" id="num"></div>
+<div class="res" aria-live="polite"><p class="g" id="peso"></p><p>Combo premium com arroz branco, tropeiro mineiro, vinagrete rústico e salada especial.</p></div></section>
+<section class="extra"><div><h2>Põe mais o quê?</h2><div id="ex"></div><a class="ped" id="z" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+<div><h2>Fogo aceso</h2><div id="hs"></div><p style="margin-top:26px">Av. Celina Ferreira Ottoni, 2451, loja 02<br>Parque Nossa Senhora das Graças, Varginha<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Celina+Ferreira+Ottoni+2451+Varginha+MG">Abrir no mapa</a></p></div></section>
+<footer>Itens e horários tirados do cardápio público da casa em um aplicativo de entrega e sujeitos à confirmação de vocês. Demonstração sem vínculo com a Chapa em Brasa, criada por Pedro Maia. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=[[0,'A peça vai para o fogo'],[1,'Selando por fora'],[4,'A gordura começa a derreter'],[7,'O osso começa a soltar'],[10,'Quase desmanchando'],[12,'No ponto de servir']];
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
+function assa(){const h=+$('r').value,t=h/12;$('forno').style.setProperty('--h',h);$('hora').textContent=h+'h';
+  $('c1').setAttribute('fill',t<.35?mix([214,92,102],[158,66,38],t/.35):mix([158,66,38],[92,36,16],(t-.35)/.65));
+  $('c2').setAttribute('stroke',mix([245,170,172],[226,122,56],t));$('fumo').style.opacity=t*.8;$('mk').style.opacity=Math.max(0,(t-.25)/.75);
+  $('fase').textContent=F.filter(f=>f[0]<=h).at(-1)[1];$('r').setAttribute('aria-valuetext',h+' horas: '+$('fase').textContent)}
+$('r').oninput=assa;assa();
+const P=['550 g','1.110 g','1.650 g','2.200 g'],E=['Porção de feijão tropeiro','Mandioca frita','Batata rústica','Vinagrete','Refrigerante'];let n=2;const ex=new Set();
+$('num').innerHTML=P.map((_,i)=>`<button type="button" data-n="${i+1}" aria-label="${i+1} pessoa${i?'s':''}">${i+1}</button>`).join('');
+$('ex').innerHTML=E.map((e,i)=>`<button type="button" class="linha" data-i="${i}" aria-pressed="false">${e}</button>`).join('');
+function ped(){$('peso').textContent=P[n-1];[...$('num').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+  $('z').href='https://wa.me/5535987170304?text='+encodeURIComponent(`Olá! Quero pedir:\n- Combo premium para ${n} ${n>1?'pessoas':'pessoa'} (${P[n-1]})`+[...ex].map(i=>'\n- '+E[i]).join(''))}
+$('num').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;ped()}};
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ex.has(i)?ex.delete(i):ex.add(i);b.setAttribute('aria-pressed',ex.has(i));ped()};ped();
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),fim=x=>x===0?0:x===6?16:15;
+$('hs').innerHTML=[1,2,3,4,5,6,0].map(x=>`<div class="hr${x===d?' hj':''}"><span>${['dom','seg','ter','qua','qui','sex','sáb'][x]}</span><i style="--w:${fim(x)?(fim(x)-10)*10:0}%"></i><span>${fim(x)?'10h às '+fim(x)+'h':'fechado'}</span></div>`).join('');
+$('st').textContent=+p.hour>=10&&+p.hour<fim(d)?'Aberto até as '+fim(d)+'h':'Fechado agora';
+}
+</script>
+</body>
+</html>
