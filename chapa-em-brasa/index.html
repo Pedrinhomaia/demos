@@ -5,92 +5,197 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chapa em Brasa (demonstração)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Costela assada por 12 horas em Varginha. Demonstração de site para a Chapa em Brasa. Não é o site oficial.">
+<meta name="description" content="Costela assada por 12 horas em Varginha. Escolha o combo pelo número de pessoas e peça pelo WhatsApp. Demonstração de site, não é o site oficial.">
+<meta name="theme-color" content="#0a0504">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Chapa em Brasa: costela assada por 12 horas">
+<meta property="og:description" content="Prévia de site feita por Pedro Maia. Veja a costela assar e monte o pedido.">
+<meta property="og:url" content="https://pedrinhomaia.github.io/demos/chapa-em-brasa/">
+<meta property="og:image" content="https://pedrinhomaia.github.io/demos/chapa-em-brasa/capa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="costela-d.webp" media="(min-width:761px)"><link rel="preload" as="image" href="costela-m.webp" media="(max-width:760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--n:#140705;--b:#ffede0;--f:#ff5a1f}
+:root{color-scheme:light;--n:#0a0504;--b:#fff3e6;--v:#c92a12;--e:#ff7a2a;--g:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--n);color:var(--b);font:400 18px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.g{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.9;margin:0;text-transform:uppercase}
-h2{line-height:1.04}p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.aviso{font-size:14px;text-align:center;padding:8px 20px;color:#d9b7a6}
-.forno{position:relative;min-height:min(860px,calc(100vh - 38px));display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#140705 30%,color-mix(in srgb,#ff4a12 calc(var(--h)*7%),#2a0c06))}
-.forno header{padding:18px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;align-items:center}
-.forno header b{font:800 27px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
-.hora{position:absolute;inset:60px 0 auto;text-align:center;font-size:clamp(190px,40vw,520px);line-height:.8;color:#43150b;font-variant-numeric:tabular-nums;pointer-events:none}
-.carne{position:relative;flex:1;display:grid;place-items:end center;min-height:320px}
-.carne svg{width:min(860px,112vw);max-width:none;display:block;overflow:visible}
-.ctrl{position:relative;background:var(--n);padding:26px max(4vw,20px) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;align-items:center}
-.ctrl h1{font-size:clamp(44px,6vw,84px)}
-.ctrl label{display:block;font-weight:600;margin-bottom:4px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;margin:0;cursor:grab}
-input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#e6808a,#a8432a 45%,#5b230f 85%,#ff5a1f)}
-input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#e6808a,#a8432a 45%,#5b230f 85%,#ff5a1f)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:#fff;border:8px solid var(--f)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:8px solid var(--f)}
-.gente{background:var(--f);color:var(--n);padding:64px max(4vw,20px)}
-.gente h2{font-size:clamp(44px,7.4vw,112px)}
-.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:30px 0}
-.num button{border:0;background:#ff8557;color:var(--n);font:800 clamp(80px,17vw,230px)/.95 "Big Shoulders Display",sans-serif;padding:8px 0 14px}
-.num button[aria-pressed=true]{background:var(--n);color:#fff}
-.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center;font-size:20px}
-.res .g{font-size:clamp(54px,8vw,104px);white-space:nowrap}
-.extra{padding:64px max(4vw,20px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
-.extra h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:20px}
-.linha{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;border:0;border-bottom:1px solid #5b2a1c;background:none;text-align:left;font-size:20px}
-.linha::after{content:"+";font:800 34px/1 "Big Shoulders Display",sans-serif;color:var(--f)}
-.linha[aria-pressed=true]{color:#ffb08a;font-weight:600}.linha[aria-pressed=true]::after{content:"no pedido";font:600 15px/1 "Instrument Sans",sans-serif}
-.ped{display:inline-block;background:#fff;color:var(--n);font-weight:600;font-size:20px;text-decoration:none;padding:16px 28px;margin-top:26px}
-.hr{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0}
-.hr i{height:16px;background:#3b1610;position:relative;display:block}.hr i::before{content:"";position:absolute;inset:0 auto 0 calc((10 - 8)/10*100%);width:var(--w);background:var(--f)}
-.hr.hj{color:#ffb08a;font-weight:600}.hr span:last-child{text-align:right;white-space:nowrap;font-size:16px}
-footer{padding:28px max(4vw,20px) 44px;font-size:15px;color:#d9b7a6;max-width:80ch}
-@media(max-width:760px){.ctrl,.extra,.res{grid-template-columns:minmax(0,1fr)}.carne{min-height:270px}.forno{min-height:0}.hora{top:74px}}
+html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}
+body{margin:0;background:var(--n);color:var(--b);font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:Anybody,"Arial Black",Impact,sans-serif;font-weight:900;font-stretch:115%;line-height:.96;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--e);outline-offset:3px}
+.aviso{font-size:14px;line-height:1.4;text-align:center;padding:8px 18px;background:#1d0f0b;color:#e8cdbd}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:6px;background:var(--e);color:#210a02;font-weight:700;font-size:18px;text-decoration:none;text-align:center;transition:background .15s,transform .15s}
+.bt:hover{background:#ff964f}.bt:active{transform:scale(.97)}
+
+.forno{position:relative;height:calc(100svh - 38px);min-height:620px;max-height:1000px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.forno picture,.forno img,.forno canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
+#fogo{z-index:-1;pointer-events:none}.forno img,#tempo{top:-4.5%!important}
+.forno::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(transparent,#0a0504c9 48%,#0a0504 72%);pointer-events:none}
+.topo{display:flex;align-items:center;gap:8px 34px;padding:20px var(--g)}
+.logo{font-size:22px;line-height:.86;text-decoration:none;text-transform:uppercase;letter-spacing:0;margin-right:auto}
+.logo i{display:block;font:inherit;height:3px;margin:4px 0;background:var(--v)}
+.topo a:not(.logo):not(.bt){text-decoration:none;font-weight:600;padding:10px 0}.topo a:not(.logo):not(.bt):hover{text-decoration:underline;text-underline-offset:6px}.topo .bt{min-height:46px;padding:8px 24px}
+.forno h1{padding:clamp(4px,2vh,28px) var(--g) 0;font-size:clamp(40px,min(7.7vw,13.6vh),132px);font-stretch:calc(66% + var(--h,12)*4.6%);line-height:.88}
+.forno h1 span{display:block;white-space:nowrap}.forno h1 em{font-style:normal}
+.ctrl{margin-top:auto;padding:0 var(--g) 30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 36px;align-items:center}
+.hora{font-size:clamp(64px,8vw,112px);font-variant-numeric:tabular-nums;min-width:2.25em}.hora small{font-size:.42em}
+.ctrl label{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:18px}.ctrl label button{border:0;background:none;padding:10px 0;margin:-10px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;margin:0;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#d6535a,#b06a3a 40%,#7c3512 70%,var(--e))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#d6535a,#b06a3a 40%,#7c3512 70%,var(--e))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-14px;border-radius:50%;background:var(--b);border:9px solid var(--v);box-shadow:0 0 0 6px #ff7a2a33}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--b);border:9px solid var(--v);box-shadow:0 0 0 6px #ff7a2a33}
+
+.combo{background:var(--v);color:#fff;padding:clamp(52px,7vw,104px) var(--g) clamp(44px,5vw,76px);overflow:hidden}
+.combo>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:20px 40px;align-items:center}
+.combo h2{font-size:clamp(36px,5vw,74px);grid-column:1/-1}
+.band{aspect-ratio:1500/820;background:url(combos.webp) 0 calc(var(--i)*33.3333%)/100% 400% no-repeat;margin:-3% -9% -4% -5%}
+.band.muda{animation:cai .45s cubic-bezier(.2,1.5,.4,1)}@keyframes cai{from{transform:translateY(-22px) scale(1.03)}}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.num button{border:3px solid #fff;border-radius:8px;background:none;color:#fff;font-size:clamp(34px,3.6vw,52px);min-height:84px;padding:0;transition:background .15s}
+.num button:hover{background:#ffffff26}.num [aria-pressed=true],.num [aria-pressed=true]:hover{background:#fff;color:var(--v)}
+.val{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.val .t{font-size:clamp(46px,5.6vw,84px);font-stretch:95%;font-variant-numeric:tabular-nums}.val span{font-size:19px;font-weight:600}
+.combo label{display:block;font-weight:600;margin:18px 0 6px}
+.combo select{width:100%;min-height:54px;border:0;border-radius:6px;padding:8px 14px;background:#8e1a08;color:#fff}
+.combo .bt{background:var(--n);color:#fff;width:100%;margin-top:14px}.combo .bt:hover{background:#2b120b}
+
+.card{background:#fff;color:#1b0d08;padding:clamp(52px,7vw,104px) var(--g)}
+.card>div{max-width:1320px;margin:auto}
+.card h2{font-size:clamp(40px,6.4vw,96px);margin-bottom:clamp(26px,4vw,52px)}
+.card h3{font-size:clamp(24px,2.5vw,34px);color:var(--v);padding-bottom:12px;border-bottom:5px solid #1b0d08}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;align-items:start}.cols>div{display:grid;gap:44px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;padding:13px 0;border-bottom:1px solid #dccfc8}
+.it b{font-size:19px;line-height:1.25;display:block}.it small{font-size:16px;line-height:1.4;color:#6a4f44;display:block}
+.vs{display:grid;grid-auto-flow:column;gap:8px;flex:none}
+.v{width:104px;min-height:56px;border:2px solid #1b0d08;border-radius:6px;background:none;padding:4px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v.l{width:216px}.v small{font-size:14px;color:inherit;font-weight:400}button.v:hover{background:#1b0d08;color:#fff}
+div.v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;background:var(--v);border-color:var(--v);color:#fff;padding:0;overflow:hidden}
+div.v button{border:0;background:none;min-height:52px;font-size:24px;font-weight:700;padding:0}div.v button:hover{background:#8e1a08}
+
+.ped{position:relative;isolation:isolate;padding:clamp(52px,7vw,104px) var(--g);background:var(--n)}
+.ped>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;z-index:-1}
+.ped>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:36px 60px;align-items:start}
+.ped h2{font-size:clamp(44px,6.4vw,100px)}
+.nota{background:#fff;color:#1b0d08;padding:28px 26px 30px;border-radius:4px;box-shadow:0 26px 60px #000a}
+.nota ul{list-style:none;margin:0 0 14px;padding:0}.nota li{line-height:1.35;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:6px 0;border-bottom:1px dashed #bfaca3}
+.nota li span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}.nota li button{border:0;background:#f3e6df;border-radius:6px;width:44px;height:44px;font-size:20px;line-height:1}
+.nota .vaz{display:block;padding:6px 0 18px}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.modo button{min-height:50px;border:2px solid #1b0d08;border-radius:6px;background:none;font-weight:700}.modo [aria-pressed=true]{background:#1b0d08;color:#fff}
+.nota label{display:block;font-weight:600;font-size:16px;margin-top:10px}.nota input,.nota select{width:100%;min-height:48px;border:1px solid #8d766b;border-radius:6px;padding:8px 12px;background:#fff;font-weight:400;font-size:17px;margin-top:4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:20px 0 4px;font-weight:700}.tot .t{white-space:nowrap;font-size:clamp(30px,8.4vw,38px);font-stretch:95%;font-variant-numeric:tabular-nums}
+.nota .ob{font-size:15px;color:#6a4f44;line-height:1.4;margin-bottom:14px}.nota .bt{width:100%;background:#0f7a3c;color:#fff}.nota .bt:hover{background:#0b6330}
+
+.onde{background:var(--e);color:#210a02;padding:clamp(48px,6vw,88px) var(--g)}
+.onde>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px 64px;align-items:end}
+.onde h2{font-size:clamp(34px,4.9vw,76px)}.onde h2+p{margin-top:18px;font-size:20px}
+.onde dl{margin:0;font-size:19px}.onde dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:2px solid #210a02}.onde dt{font-weight:700}.onde dd{margin:0;text-align:right}
+footer{padding:32px var(--g) 110px;font-size:15px;color:#d9bcab}footer p{max-width:86ch}
+.barra{position:fixed;inset:auto 0 0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--g) max(12px,env(safe-area-inset-bottom));background:#fff;color:#1b0d08;box-shadow:0 -8px 30px #0006;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.barra.on{transform:none;visibility:visible}.barra p{font-weight:700;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}.barra small{display:block;font-weight:400;font-size:15px}.barra .bt{min-height:50px;background:var(--v);color:#fff}
+
+@media(max-width:1020px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.combo>div,.ped>div,.onde>div{grid-template-columns:minmax(0,1fr)}.combo .band{grid-row:2;margin:-6% -14% -8%}.combo h2{grid-row:1}.ped>img{height:620px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.ped>div{gap:210px}}
+@media(max-width:760px){
+.topo{padding:16px var(--g)}.topo a:not(.logo):not(.fica){display:none}.logo{font-size:19px}
+.forno{height:calc(100svh - 56px);min-height:600px;max-height:860px}
+.forno h1{font-size:min(11.8vw,64px);font-stretch:calc(58% + var(--h,12)*3.4%);line-height:.92}.forno h1 em{display:block}
+.ctrl{grid-template-columns:auto minmax(0,1fr);gap:0 16px;padding-bottom:20px}.hora{font-size:58px;min-width:2.15em}.ctrl .fa{grid-column:2;grid-row:1}.ctrl .bt{grid-column:1/-1;margin-top:8px}.ctrl label{font-size:16px;display:block}.ctrl label button{display:block}
+input[type=range]{height:44px}.num button{min-height:68px}}
+@media(max-width:480px){.it{align-items:flex-start;flex-direction:column}.vs{width:100%;grid-auto-columns:minmax(0,1fr)}.v,.v.l{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Chapa em Brasa.</p>
-<section class="forno" id="forno" style="--h:12">
-<header><b>Chapa em Brasa</b><span id="st"></span></header>
-<div class="hora g" id="hora" aria-hidden="true">12h</div>
-<div class="carne"><svg viewBox="0 0 860 440" role="img" aria-label="Peça de costela assando">
-<g id="fumo" fill="none" stroke="#ffd9c2" stroke-width="15" stroke-linecap="round"><path d="M300 140Q262 104 300 68T300 0"/><path d="M430 116Q392 80 430 44T430-24"/><path d="M560 140Q522 104 560 68T560 0"/></g>
-<path id="c1" d="M120 372Q84 250 210 226Q250 150 360 176Q470 130 540 178Q690 170 716 268Q772 300 740 372Z"/>
-<path d="M560 180Q690 172 716 268Q772 300 740 372H600Q670 270 560 180Z" fill="#000" opacity=".28"/>
-<path id="c2" d="M160 320Q166 262 232 254Q280 190 366 212" fill="none" stroke-width="20" stroke-linecap="round"/>
-<g id="mk" stroke="#1d0703" stroke-width="13" stroke-linecap="round"><path d="M290 250l54 40M390 232l58 42M494 232l56 42M592 254l46 36"/></g>
-<g fill="#f7e5cf"><rect x="196" y="318" width="46" height="88" rx="21"/><rect x="304" y="326" width="46" height="88" rx="21"/><rect x="412" y="328" width="46" height="88" rx="21"/><rect x="520" y="326" width="46" height="88" rx="21"/><rect x="628" y="318" width="46" height="88" rx="21"/></g>
-<path d="M40 400H820V424H40Z" fill="#0a0302"/><path d="M40 400H820V406H40Z" fill="#6b3426"/></svg></div>
-<div class="ctrl"><h1 id="fase">No ponto de servir</h1><div><label for="r">Arraste e veja a costela assar</label><input id="r" type="range" min="0" max="12" step="1" value="12"></div></div>
+<section class="forno" id="forno">
+<picture><source media="(max-width:760px)" srcset="costela-m.webp"><img src="costela-d.webp" alt="Costela bovina assando na grelha, sobre a brasa" fetchpriority="high"></picture>
+<canvas id="tempo" aria-hidden="true"></canvas><canvas id="fogo" aria-hidden="true"></canvas>
+<header class="topo"><a class="logo t" href="#forno" aria-label="Chapa em Brasa, início">Chapa<i></i>em Brasa</a><a href="#combos">Combos</a><a href="#cardapio">Cardápio</a><a href="#onde">Onde fica</a><a class="bt fica" href="#combos">Pedir</a></header>
+<h1><span>Costela <em>assada</em></span><span>por 12 horas</span></h1>
+<div class="ctrl"><p class="hora t" id="hora" aria-hidden="true">12<small>h</small></p>
+<div class="fa"><label for="r"><span id="fase">No ponto de servir</span></label><input id="r" type="range" min="0" max="12" step="0.05" value="12" aria-label="Horas de brasa"></div>
+<button class="bt" type="button" id="play">Ver assar do zero</button></div>
 </section>
-<section class="gente"><h2>Quantas pessoas vão comer?</h2><div class="num" id="num"></div>
-<div class="res" aria-live="polite"><p class="g" id="peso"></p><p>Combo premium com arroz branco, tropeiro mineiro, vinagrete rústico e salada especial.</p></div></section>
-<section class="extra"><div><h2>Põe mais o quê?</h2><div id="ex"></div><a class="ped" id="z" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
-<div><h2>Fogo aceso</h2><div id="hs"></div><p style="margin-top:26px">Av. Celina Ferreira Ottoni, 2451, loja 02<br>Parque Nossa Senhora das Graças, Varginha<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Celina+Ferreira+Ottoni+2451+Varginha+MG">Abrir no mapa</a></p></div></section>
-<footer>Itens e horários tirados do cardápio público da casa em um aplicativo de entrega e sujeitos à confirmação de vocês. Demonstração sem vínculo com a Chapa em Brasa, criada por Pedro Maia. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></footer>
+
+<section class="combo" id="combos"><div><h2>Quantas pessoas vão comer?</h2>
+<div><div class="num" id="num"></div><p class="val" aria-live="polite"><span class="t" id="preco"></span><span id="peso"></span></p>
+<label for="ac">Acompanhamento do combo premium</label><select id="ac"><option>Arroz, tropeiro mineiro, vinagrete rústico e salada</option><option>Mandioca cozida</option><option>Mandioca frita</option><option>Batata cozida</option><option>Batata rústica</option></select>
+<button class="bt" type="button" id="poe"></button></div>
+<div class="band" id="band" role="img" style="--i:1"></div></div></section>
+
+<section class="card" id="cardapio"><div><h2>Cardápio</h2><div class="cols" id="menu"></div></div></section>
+
+<section class="ped" id="pedido"><img src="de-perto.webp" alt="" loading="lazy"><div><h2>Seu pedido</h2>
+<div class="nota"><ul id="lista" aria-live="polite"></ul>
+<div class="modo" id="modo"><button type="button" aria-pressed="true">Entrega</button><button type="button" aria-pressed="false">Retirada</button></div>
+<label>Seu nome<input id="nome" autocomplete="name"></label><label id="lend">Endereço e bairro<input id="end" autocomplete="street-address"></label>
+<label>Pagamento<select id="pag"><option>Cartão</option><option>Dinheiro</option></select></label>
+<p class="tot"><span>Total dos itens</span><span class="t" id="total"></span></p><p class="ob" id="ob"></p>
+<a class="bt" id="z" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div></div></section>
+
+<section class="onde" id="onde"><div><div><h2>Av. Celina Ferreira Ottoni, 2451, loja 02</h2><p>Parque Nossa Senhora das Graças, Varginha. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Celina+Ferreira+Ottoni+2451+Varginha+MG">Abrir no mapa</a></p></div>
+<dl><div><dt>Segunda a sexta</dt><dd>10h às 15h</dd></div><div><dt>Sábado</dt><dd>10h às 16h</dd></div><div><dt>Domingo</dt><dd>Fechado</dd></div><div><dt>Pagamento</dt><dd>Dinheiro e cartões</dd></div></dl></div></section>
+<footer><p>Itens, preços e horários vieram do cardápio público da casa em um aplicativo de entrega e precisam da confirmação de vocês. As imagens são ilustrações feitas para esta prévia e dão lugar às fotos reais. Demonstração sem vínculo com a Chapa em Brasa, criada por Pedro Maia. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p></footer>
+<div class="barra" id="barra"><p id="bt"></p><a class="bt" href="#pedido">Ver pedido</a></div>
+
 <script>
 {
-const $=i=>document.getElementById(i);
-const F=[[0,'A peça vai para o fogo'],[1,'Selando por fora'],[4,'A gordura começa a derreter'],[7,'O osso começa a soltar'],[10,'Quase desmanchando'],[12,'No ponto de servir']];
-const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
-function assa(){const h=+$('r').value,t=h/12;$('forno').style.setProperty('--h',h);$('hora').textContent=h+'h';
-  $('c1').setAttribute('fill',t<.35?mix([214,92,102],[158,66,38],t/.35):mix([158,66,38],[92,36,16],(t-.35)/.65));
-  $('c2').setAttribute('stroke',mix([245,170,172],[226,122,56],t));$('fumo').style.opacity=t*.8;$('mk').style.opacity=Math.max(0,(t-.25)/.75);
-  $('fase').textContent=F.filter(f=>f[0]<=h).at(-1)[1];$('r').setAttribute('aria-valuetext',h+' horas: '+$('fase').textContent)}
-$('r').oninput=assa;assa();
-const P=['550 g','1.110 g','1.650 g','2.200 g'],E=['Porção de feijão tropeiro','Mandioca frita','Batata rústica','Vinagrete','Refrigerante'];let n=2;const ex=new Set();
-$('num').innerHTML=P.map((_,i)=>`<button type="button" data-n="${i+1}" aria-label="${i+1} pessoa${i?'s':''}">${i+1}</button>`).join('');
-$('ex').innerHTML=E.map((e,i)=>`<button type="button" class="linha" data-i="${i}" aria-pressed="false">${e}</button>`).join('');
-function ped(){$('peso').textContent=P[n-1];[...$('num').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
-  $('z').href='https://wa.me/5535987170304?text='+encodeURIComponent(`Olá! Quero pedir:\n- Combo premium para ${n} ${n>1?'pessoas':'pessoa'} (${P[n-1]})`+[...ex].map(i=>'\n- '+E[i]).join(''))}
-$('num').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;ped()}};
-$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ex.has(i)?ex.delete(i):ex.add(i);b.setAttribute('aria-pressed',ex.has(i));ped()};ped();
-const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),fim=x=>x===0?0:x===6?16:15;
-$('hs').innerHTML=[1,2,3,4,5,6,0].map(x=>`<div class="hr${x===d?' hj':''}"><span>${['dom','seg','ter','qua','qui','sex','sáb'][x]}</span><i style="--w:${fim(x)?(fim(x)-10)*10:0}%"></i><span>${fim(x)?'10h às '+fim(x)+'h':'fechado'}</span></div>`).join('');
-$('st').textContent=+p.hour>=10&&+p.hour<fim(d)?'Aberto até as '+fim(d)+'h':'Fechado agora';
+const $=i=>document.getElementById(i),R=v=>'R$ '+v.toFixed(2).replace('.',','),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=matchMedia('(max-width:760px)');
+/* costela no tempo */
+const H=[0,2,4,6,9,12],F=[[0,'A peça vai para o fogo'],[1,'Selando por fora'],[3.5,'A gordura começa a derreter'],[6.5,'A carne solta do osso'],[9.5,'Quase desmanchando'],[12,'No ponto de servir']];
+const tc=$('tempo'),tx=tc.getContext('2d');let folha=null,h=12,anim=0;
+const dim=()=>cel.matches?[900,1200,'tempo-m.webp']:[1600,900,'tempo-d.webp'];
+function carrega(){const [w,a,s]=dim();folha=null;tc.width=w;tc.height=a;const im=new Image;im.onload=()=>{folha=im;pinta()};im.src=s}
+function pinta(){if(!folha)return;const [w,a]=dim(),sw=folha.naturalWidth,sh=folha.naturalHeight/6;let i=0;while(i<4&&h>=H[i+1])i++;const f=(h-H[i])/(H[i+1]-H[i]);tx.clearRect(0,0,w,a);if(h>=12)return;
+  tx.globalAlpha=1;tx.drawImage(folha,0,sh*i,sw,sh,0,0,w,a);tx.globalAlpha=f;tx.drawImage(folha,0,sh*(i+1),sw,sh,0,0,w,a)}
+function hora(v){h=v;$('r').value=v;$('forno').style.setProperty('--h',v.toFixed(2));$('hora').firstChild.data=Math.floor(v+.001);const t=F.filter(x=>x[0]<=v+.001).at(-1)[1];if($('fase').textContent!==t)$('fase').textContent=t;$('r').setAttribute('aria-valuetext',Math.floor(v)+' horas: '+t);pinta()}
+$('r').oninput=()=>{cancelAnimationFrame(anim);hora(+$('r').value)};
+$('play').onclick=()=>{cancelAnimationFrame(anim);if(calmo){hora(h>=12?0:12);return}const t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,t-t0)/6500);hora(12*p);if(p<1)anim=requestAnimationFrame(f)})(t0)};
+cel.addEventListener('change',carrega);if(document.readyState==='complete')carrega();else addEventListener('load',carrega);
+/* fagulhas e fumaça */
+if(!calmo){const c=$('fogo'),x=c.getContext('2d');let W,A,k,vis=true,ult=0;const puf=document.createElement('canvas');puf.width=puf.height=128;const q=puf.getContext('2d'),gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,214,186,.11)');gr.addColorStop(1,'rgba(255,214,186,0)');q.fillStyle=gr;q.fillRect(0,0,128,128);
+  const mede=()=>{k=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;A=c.clientHeight;c.width=W*k;c.height=A*k};const ro=new ResizeObserver(mede);ro.observe(c);mede();
+  const S=Array.from({length:cel.matches?26:54},()=>({v:Math.random()})),U=Array.from({length:9},(_,i)=>({v:i/9}));
+  const nasce=s=>{s.x=Math.random();s.s=.07+Math.random()*.13;s.r=.7+Math.random()*1.7;s.f=Math.random()*6;s.a=.012+Math.random()*.03};S.forEach(nasce);U.forEach(u=>u.x=.3+Math.random()*.42);
+  const io=new IntersectionObserver(e=>{const antes=vis;vis=e[0].isIntersecting;if(vis&&!antes)requestAnimationFrame(passo)});io.observe(c);
+  function passo(t){if(!vis)return;const dt=Math.min(.05,(t-ult)/1000);ult=t;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,A);x.globalCompositeOperation='screen';
+    for(const u of U){u.v+=dt*.085;if(u.v>1){u.v=0;u.x=.3+Math.random()*.42}const r=(.10+u.v*.26)*Math.max(W*.55,A);x.globalAlpha=Math.sin(u.v*Math.PI)*(.25+.75*h/12);x.drawImage(puf,(u.x+Math.sin(u.v*4+u.x*9)*.03)*W-r/2,A*(.62-u.v*.62)-r/2,r,r)}
+    x.globalCompositeOperation='lighter';
+    for(const s of S){s.v+=dt*s.s;if(s.v>1){s.v=0;nasce(s)}const y=A*(.98-s.v*.95),X=(s.x+Math.sin(s.v*9+s.f)*s.a)*W;x.globalAlpha=Math.min(1,s.v*8)*(1-s.v)*(.6+.4*Math.sin(t*.012+s.f));x.fillStyle=s.v<.35?'#ffc46b':'#ff6a1f';x.beginPath();x.arc(X,y,s.r,0,7);x.fill()}
+    x.globalAlpha=1;requestAnimationFrame(passo)}requestAnimationFrame(passo)}
+/* pedido */
+const P=[[37.99,'550 g'],[61.99,'1.110 g'],[84.99,'1.650 g'],[105.99,'2.200 g']];
+const M=[
+[['Costela',[['Costela assada tradicional','Pesada crua e assada por 12 horas',[['R$ 89,99 a R$ 154,99','peso a combinar',0]]],['Bendita costela','Sem osso, à moda da casa',[['R$ 37,99 a R$ 129,99','peso a combinar',0]]]]],
+ ['Compre 1, leve 2',[['Porção de calabresa','Cebola roxa e molho cítrico, na chapa',[['','leva 2',59.99]]],['Escondidinho de mandioca','Catupiry, cheddar, muçarela e queijo canastra',[['','leva 2',99]]]]],
+ ['Bebidas',[['Coca-Cola','',[['','lata 350 ml',5.49],['','1 litro',9.49],['','2 litros',12.99]]],['Guaraná Antarctica','',[['','lata',4.99],['','2 litros',11.99]]]]]],
+[['Monte do seu jeito',[['Arroz','',6.99,11.99],['Feijão tropeiro','',10.99,19.99],['Batata rústica','',10.99,19.99],['Batata cozida','',7.99,13.99],['Mandioca frita','',9.99,18.99],['Mandioca cozida','',8.99,15.99],['Vinagrete','',7.99,13.99],['Salada','',6.99,12.99]].map(a=>[a[0],a[1],[['','200 g',a[2]],['','500 g',a[3]]]])]]];
+const I=new Map(),C=new Map();let n=2,entrega=true;
+$('menu').innerHTML=M.map(col=>'<div>'+col.map(g=>`<div><h3>${g[0]}</h3>`+g[1].map(i=>`<div class="it"><div><b>${i[0]}</b>${i[1]?`<small>${i[1]}</small>`:''}</div><div class="vs">`+i[2].map(v=>{const id='i'+I.size;I.set(id,{n:i[0]+(v[1]==='leva 2'?' (leva 2)':', '+v[1]),r:v[0]||R(v[2]),s:v[1],p:v[2],l:!!v[0]});return `<span data-id="${id}"></span>`}).join('')+'</div></div>').join('')+'</div>').join('')+'</div>').join('');
+function vari(id){const e=$('menu').querySelector(`[data-id=${id}]`);if(!e)return;const i=I.get(id),q=C.get(id)||0,l=i.l?' l':'';e.innerHTML=q?`<div class="v${l}"><button type="button" data-m="-1" aria-label="Tirar ${i.n}">−</button><span aria-live="polite">${q}</span><button type="button" data-m="1" aria-label="Mais ${i.n}">+</button></div>`:`<button type="button" class="v${l}" data-m="1" aria-label="Adicionar ${i.n}, ${i.r}">${i.r}<small style="display:block">${i.s}</small></button>`}
+function muda(id,d){const q=(C.get(id)||0)+d;q>0?C.set(id,Math.min(q,30)):C.delete(id);vari(id);conta()}
+$('menu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.closest('[data-id]').dataset.id,d=+b.dataset.m;muda(id,d);const s=$('menu').querySelector(`[data-id=${id}]`);(s.querySelector(`[data-m="${d}"]`)||s.querySelector('button')).focus({preventScroll:true})};
+[...I.keys()].forEach(vari);
+$('num').innerHTML=P.map((_,i)=>`<button type="button" class="t" data-n="${i+1}" aria-label="${i+1} pessoa${i?'s':''}">${i+1}</button>`).join('');
+function combo(anima){const p=P[n-1];[...$('num').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('preco').textContent=R(p[0]);$('peso').textContent=p[1]+(n>1?', '+R(p[0]/n)+' por pessoa':'');$('poe').textContent='Pôr combo para '+n+' no pedido';
+  const b=$('band');b.style.setProperty('--i',n-1);b.setAttribute('aria-label',`Ilustração do combo para ${n}: ${n>1?n+' pedaços':'um pedaço'} de costela, arroz, tropeiro, vinagrete e salada na chapa de ferro`);if(anima){b.classList.remove('muda');void b.offsetWidth;b.classList.add('muda')}}
+$('num').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;combo(true)}};
+$('poe').onclick=()=>{const a=$('ac'),id='c'+n+a.selectedIndex;I.set(id,{n:`Combo premium para ${n} (${P[n-1][1]}) com ${a.value[0].toLowerCase()+a.value.slice(1)}`,p:P[n-1][0]});muda(id,1);$('poe').textContent='No pedido. Pôr mais um';};
+$('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;entrega=b===$('modo').children[0];[...$('modo').children].forEach((x,i)=>x.setAttribute('aria-pressed',(i===0)===entrega));$('lend').hidden=!entrega;conta()};
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.id,-1)};
+let vendo=false;
+function conta(){let t=0,q=0,comb=false;const L=[];for(const [id,k] of C){const i=I.get(id);t+=i.p*k;q+=k;if(!i.p)comb=true;L.push([id,k,i])}
+  $('lista').innerHTML=L.length?L.map(([id,k,i])=>`<li><span>${k}x ${i.n}</span><span>${i.p?R(i.p*k):'a combinar'}</span><button type="button" data-id="${id}" aria-label="Tirar um: ${i.n}">−</button></li>`).join(''):'<li class="vaz">Ainda não tem nada aqui. <a href="#combos">Escolha um combo</a> ou <a href="#cardapio">veja o cardápio</a>.</li>';
+  $('total').textContent=R(t);$('ob').textContent=[comb?'A costela com peso a combinar entra depois no total.':'',entrega?'Taxa de entrega de R$ 6,00 na maioria dos bairros, confirmada na conversa.':'Retirada no balcão.'].filter(Boolean).join(' ');
+  $('bt').innerHTML=`${R(t)}<small>${q} ${q===1?'item':'itens'}${comb?' + peso a combinar':''}</small>`;$('barra').classList.toggle('on',q>0&&!vendo);
+  const nm=$('nome').value.trim(),en=$('end').value.trim();
+  $('z').href='https://wa.me/5535987170304?text='+encodeURIComponent(L.length?`Olá!${nm?' Aqui é '+nm+'.':''} Quero pedir:\n`+L.map(([,k,i])=>`- ${k}x ${i.n}${i.p?' = '+R(i.p*k):''}`).join('\n')+`\n\nTotal dos itens: ${R(t)}\n${entrega?'Entrega'+(en?': '+en:''):'Vou retirar'}\nPagamento: ${$('pag').value.toLowerCase()}`:'Olá! Queria saber sobre a costela de hoje.')}
+for(const i of ['nome','end','pag'])$(i).addEventListener('input',conta);
+const ob=new IntersectionObserver(e=>{vendo=e[0].isIntersecting;$('barra').classList.toggle('on',C.size>0&&!vendo)},{rootMargin:'0px 0px -30% 0px'});ob.observe($('pedido'));
+combo();conta();
 }
 </script>
 </body>
