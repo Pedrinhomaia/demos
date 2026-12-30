@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bar Burger do Barata (demonstração)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Anote o pedido na comanda. Demonstração de site para o Bar Burger do Barata, em Bom Sucesso. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Chango&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mesa:#c4161c;--escura:#980d13;--papel:#fffef6;--caneta:#1b3fae;--am:#ffd21f}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}body{margin:0;background:var(--mesa);color:#fff;font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.mesa{position:relative;max-width:1240px;margin:auto;padding:36px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px) minmax(0,1fr);gap:28px;align-items:center}
+.mesa::before{content:"";position:absolute;inset:16px max(-40vw,-400px);border:3px solid #e2474c;border-radius:40px;pointer-events:none}
+h1{font:400 clamp(38px,4.4vw,62px)/.98 Chango,system-ui,sans-serif;margin:0;color:var(--am);transform:rotate(-5deg)}
+.esq p{margin-top:26px;font-size:19px;max-width:24ch}
+.esq,.dir{position:relative;z-index:1}
+.comanda{position:relative;z-index:2;background:var(--papel);color:#33302a;padding:20px 24px 34px;box-shadow:0 18px 0 -6px var(--escura),0 26px 40px #0005;transform:rotate(1.2deg);clip-path:polygon(0 0,100% 0,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%)}
+.cab{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:baseline;border-bottom:3px double #33302a;padding-bottom:10px}
+.cab b{font:400 19px/1.1 Chango,sans-serif}.cab span{color:var(--mesa);font-weight:700}
+.campo{display:flex;align-items:end;gap:10px;margin:14px 0 6px;font-weight:700}
+.campo input{flex:1;border:0;border-bottom:2px solid #9d978a;background:none;font:700 20px/1.2 Kalam,cursive;color:var(--caneta);min-height:44px;padding:4px 6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #b9d0e6;min-height:56px}
+li .n{font-weight:700;padding:0 8px;line-height:1.2}li small{display:block;font-weight:500;color:#6b665b;font-size:14px}
+li button{height:52px;border:0;background:none;font-size:24px;font-weight:700}
+li .menos{color:var(--mesa);text-align:left}li .mais{min-width:112px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+li .mais svg{height:32px;width:auto}li .mais em{font:700 15px/1 Archivo,sans-serif;color:#44403a;border:2px dashed #9d978a;border-radius:8px;padding:9px 10px}
+.leva{display:flex;gap:18px;margin:16px 0}.leva label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700}
+.leva input{width:22px;height:22px;accent-color:var(--caneta)}
+.manda{display:block;text-align:center;background:var(--caneta);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:8px}
+.comanda .obs{font-size:14px;margin-top:12px}
+.dir svg,.esq svg{width:100%;display:block}.esq svg{max-width:230px;margin-top:26px}
+.rodape{background:var(--am);color:#3b1500;padding:44px 20px}
+.rodape>div{max-width:1100px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 48px;align-items:center}
+.bolacha{width:230px;height:230px;border-radius:50%;background:#fff;border:12px solid var(--mesa);display:grid;place-content:center;text-align:center;font-weight:700;line-height:1.35;color:#3b1500;text-decoration:none;transform:rotate(-8deg)}
+.bolacha b{font:400 21px/1.1 Chango,sans-serif;color:var(--mesa);display:block;margin-bottom:6px}
+.rodape p{max-width:62ch}.aviso{background:#3b0406;font-size:14px;text-align:center;padding:8px 20px}
+@media(max-width:940px){.mesa{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);padding-top:44px}.comanda{grid-column:1/-1;grid-row:2;width:100%;max-width:480px;justify-self:center}.esq svg{display:none}.dir{max-width:300px;justify-self:end}}
+@media(max-width:560px){.comanda{padding-inline:16px}.rodape>div{grid-template-columns:minmax(0,1fr);justify-items:center}.esq p{margin-top:18px;font-size:17px}li .mais{min-width:92px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial do Bar Burger do Barata.</p>
+<main class="mesa">
+<div class="esq"><h1>Bar Burger do Barata</h1><p>Senta aí. A comanda já está na mesa: toque no item e o garçom anota.</p>
+<svg viewBox="0 0 230 270" aria-hidden="true"><ellipse cx="112" cy="252" rx="92" ry="14" fill="#980d13"/><path d="M160 92H186Q222 92 222 130V174Q222 212 184 212H156V184H178Q192 184 192 168V136Q192 120 178 120H160Z" fill="#ffe9ad"/><path d="M34 60H166L158 240Q157 252 146 252H56Q44 252 43 240Z" fill="#ffb81f"/><path d="M120 60H166L158 240Q157 252 146 252H106Q126 160 120 60Z" fill="#e8940c"/><path d="M58 98L64 222" stroke="#ffe08a" stroke-width="11" stroke-linecap="round"/><path d="M22 66Q10 28 50 26Q58-4 94 8Q132-8 146 22Q188 22 178 64Q174 84 154 78V98Q154 112 142 112T130 98V80H40Q24 82 22 66Z" fill="#fff"/></svg></div>
+<form class="comanda" id="f" onsubmit="return false">
+<div class="cab"><b>Comanda</b><span>Pedido pelo WhatsApp</span></div>
+<div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="given-name"></div>
+<ul id="l"></ul>
+<div class="leva"><label><input type="radio" name="m" value="Vou retirar" checked>Retirar</label><label><input type="radio" name="m" value="Quero entrega">Entrega</label></div>
+<a class="manda" id="z" target="_blank" rel="noopener">Entregar a comanda</a>
+<p class="obs">Itens de exemplo. O cardápio e os preços serão os que vocês enviarem.</p></form>
+<div class="dir"><svg viewBox="0 0 330 330" role="img" aria-label="Hambúrguer servido em um prato visto de lado"><ellipse cx="165" cy="292" rx="158" ry="24" fill="#980d13"/><path d="M8 268H322Q316 298 262 298H68Q14 298 8 268Z" fill="#fff"/><path d="M220 268H322Q316 298 262 298H190Q220 288 220 268Z" fill="#d8dde3"/><path d="M52 224H278V240Q278 270 246 270H84Q52 270 52 240Z" fill="#d9822b"/><rect x="42" y="184" width="246" height="44" rx="22" fill="#5a2a17"/><path d="M42 172H290L252 190 226 216 200 188 116 186 92 208 66 186Z" fill="#ffc928"/><rect x="50" y="154" width="232" height="20" rx="10" fill="#e23d28"/><path d="M34 150Q50 128 74 140T116 138T158 140T200 138T242 140T296 150Q282 168 258 160T200 162T158 160T116 162T74 160T34 150Z" fill="#58a836"/><path d="M50 138C46 42 284 42 280 138Q280 146 272 146H58Q50 146 50 138Z" fill="#ec9a3c"/><path d="M218 78C260 92 284 112 280 138Q280 146 272 146H222Q246 112 218 78Z" fill="#cf7a26"/><g fill="#fff0cf"><ellipse cx="140" cy="94" rx="8" ry="5"/><ellipse cx="176" cy="84" rx="8" ry="5"/><ellipse cx="206" cy="102" rx="8" ry="5"/><ellipse cx="160" cy="114" rx="8" ry="5"/></g><path d="M165 18V80" stroke="#f3d9a4" stroke-width="6" stroke-linecap="round"/><path d="M165 16H222L208 32 222 48H165Z" fill="#ffd21f"/></svg></div>
+</main>
+<footer class="rodape"><div><a class="bolacha" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Vila+Ibituruna+540+Bom+Sucesso+MG"><span><b>Bom Sucesso, MG</b>Rua Vila Ibituruna, 540<br>Palmeiras<br><u>Abrir no mapa</u></span></a>
+<p>Aqui embaixo entram o horário, as fotos da casa e os avisos do dia. Demonstração sem vínculo com o bar, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const I=[['Burger da casa','Carne, queijo, alface e tomate'],['Burger duplo','Duas carnes'],['Burger com bacon','Carne, queijo e bacon'],['Batata frita','Porção'],['Chope','Só para maiores de 18'],['Refrigerante','Lata']];
+const q=I.map(()=>0);
+// Risquinhos de comanda: quatro em pé e um atravessado
+function risco(n){let s='',x=4;for(let g=0;g<Math.ceil(n/5);g++){const k=Math.min(5,n-g*5);for(let i=0;i<Math.min(4,k);i++)s+=`<path d="M${x+i*8+1} 5L${x+i*8-1} 29"/>`;if(k===5)s+=`<path d="M${x-4} 25L${x+30} 9"/>`;x+=40}
+return `<svg viewBox="0 0 ${Math.max(20,x-(n%5?40-(n%5)*8:4))} 34" fill="none" stroke="#1b3fae" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">${s}</svg>`}
+$('l').innerHTML=I.map(([n,d],i)=>`<li><button type="button" class="menos" data-i="${i}" data-d="-1" aria-label="Tirar ${n}">−</button><span class="n">${n}<small>${d}</small></span><button type="button" class="mais" data-i="${i}" data-d="1" id="b${i}"></button></li>`).join('');
+function pinta(){
+  q.forEach((n,i)=>{const b=$('b'+i);b.innerHTML=n?risco(n):'<em>anotar</em>';b.setAttribute('aria-label',`Anotar ${I[i][0]}. Na comanda: ${n}`)});
+  const s=I.map((x,i)=>q[i]?q[i]+'x '+x[0]:'').filter(Boolean),nome=$('nome').value.trim(),m=document.querySelector('[name=m]:checked').value;
+  $('z').href='https://wa.me/5535997051314?text='+encodeURIComponent('Olá! '+(nome?'Aqui é '+nome+'. ':'')+(s.length?'Meu pedido:\n'+s.join('\n')+'\n'+m+'.':'Quero fazer um pedido.'));
+}
+$('l').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(10,q[i]+ +b.dataset.d));pinta()};
+$('f').addEventListener('input',pinta);q[0]=2;q[4]=1;pinta();
+}
+</script>
+</body>
+</html>
