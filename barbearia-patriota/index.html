@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia Patriota (demonstração)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Escolha a altura da máquina e a barba, e mande para o barbeiro. Demonstração de site para a Barbearia Patriota, em Ibiúna. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ma:#0f2350;--ve:#cf1f33;--p:#eceae4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--p);color:var(--ma);font:400 17px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;padding-left:clamp(28px,7vw,104px)}
+body::before{content:"";position:fixed;inset:0 auto 0 0;width:clamp(28px,7vw,104px);background:repeating-linear-gradient(-45deg,#fff 0 28px,var(--ve) 28px 56px,#fff 56px 84px,var(--ma) 84px 112px);background-size:auto 158.4px;animation:p 5s linear infinite;box-shadow:inset -14px 0 18px -8px #0006,inset 10px 0 14px -8px #fff}
+@keyframes p{to{background-position:0 -158.4px}}
+p,h1,h2{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,.gr{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800;line-height:.88;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ve);outline-offset:3px}
+.aviso{font-size:14px;padding:8px max(2vw,16px);background:var(--ma);color:#fff}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100vh - 38px)}
+.esp{background:#c9d6e6;position:relative;overflow:hidden;display:grid;place-items:end center;min-height:420px}
+.esp svg{width:min(100%,600px);display:block}.esp .pl{position:absolute;top:20px;left:22px;font-size:32px}
+.op{padding:32px max(3vw,18px) 36px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+h1{font-size:clamp(54px,8vw,124px)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:8px;padding:0}
+.maq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.maq button{border:0;background:#fff;padding:12px 0 8px;font:800 44px/1 "Saira Extra Condensed",sans-serif;border-bottom:8px solid #c3beb2}
+.maq small{display:block;font:400 14px/1.2 Saira,sans-serif}
+.brb{display:flex;flex-wrap:wrap;gap:8px}.brb button{border:0;background:#fff;min-height:50px;padding:10px 18px;font-weight:600;border-bottom:5px solid #c3beb2}
+.op [aria-pressed=true]{background:var(--ma);color:#fff;border-color:var(--ve)}
+.vai{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.vai a{background:var(--ve);color:#fff;font-weight:600;text-decoration:none;padding:16px 26px;font-size:19px}
+.vai p{flex:1 1 200px;font-weight:600}
+.quadro{background:#16181d;color:#fff;padding:56px max(4vw,18px) 64px}
+.quadro h2{font-size:clamp(44px,6vw,86px);margin-bottom:22px}
+.let{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px}
+.let p{display:flex;align-items:baseline;gap:12px;font:800 clamp(30px,3.6vw,50px)/1.35 "Saira Extra Condensed",sans-serif;text-transform:uppercase;border-bottom:3px solid #2b2f38}
+.let span{margin-left:auto;color:#ffd257;font:400 16px/1 Saira,sans-serif;text-transform:none}
+.fim{padding:56px max(4vw,18px) 36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}.fim h2{font-size:clamp(44px,7vw,108px)}.fim small{grid-column:1/-1;font-size:14px;max-width:84ch}
+@media(max-width:800px){.topo,.let,.fim{grid-template-columns:minmax(0,1fr)}.esp{min-height:0}.esp svg{width:min(100%,330px)}.esp .pl{font-size:24px;top:12px;left:14px}.maq button{font-size:34px}.maq small{font-size:12.5px;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Barbearia Patriota.</p>
+<main>
+<section class="topo">
+<div class="esp"><p class="pl gr">Barbearia Patriota</p>
+<svg viewBox="0 0 500 560" role="img" aria-label="Rosto de cliente com o corte escolhido">
+<path d="M40 560Q50 470 160 452L250 474 340 452Q450 470 460 560Z" fill="#0f2350"/><path d="M340 452Q450 470 460 560H350Q376 500 340 452Z" fill="#091735"/>
+<path d="M196 380H304V452Q250 500 196 452Z" fill="#a9694a"/><path d="M196 452Q250 500 304 452L322 462Q250 530 178 462Z" fill="#fff"/>
+<g id="cab"></g>
+<ellipse cx="128" cy="286" rx="20" ry="34" fill="#b97552"/><ellipse cx="372" cy="286" rx="20" ry="34" fill="#a9694a"/>
+<path d="M136 220Q136 130 250 130T364 220V312Q364 424 250 432Q136 424 136 312Z" fill="#c98762"/><path d="M310 140Q364 160 364 220V312Q364 424 250 432Q334 390 330 290T310 140Z" fill="#b97552"/>
+<g id="lad"></g><g id="top"></g><g id="bar"></g>
+<g fill="none" stroke="#2a1710" stroke-width="11" stroke-linecap="round"><path d="M172 246Q194 232 218 244M282 244Q306 232 328 246"/></g><g fill="#22120c"><ellipse cx="196" cy="274" rx="9" ry="11"/><ellipse cx="304" cy="274" rx="9" ry="11"/></g><path d="M250 270L238 322Q250 332 264 322" fill="none" stroke="#99593c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 366Q250 384 280 366" fill="none" stroke="#7e3326" stroke-width="8" stroke-linecap="round"/></svg></div>
+<div class="op"><h1>Já chega sabendo o corte</h1>
+<fieldset><legend>Máquina nas laterais</legend><div class="maq" id="m"></div></fieldset>
+<fieldset><legend>Em cima</legend><div class="brb" id="t"></div></fieldset>
+<fieldset><legend>Barba</legend><div class="brb" id="b"></div></fieldset>
+<div class="vai"><a id="z" target="_blank" rel="noopener">Marcar no WhatsApp</a><p id="r" aria-live="polite"></p></div></div>
+</section>
+<section class="quadro"><h2>Tabela da casa</h2><div class="let" id="q"></div></section>
+<footer class="fim"><h2>Residencial Europa, Ibiúna</h2><p>Rod. Pres. Tancredo de A. Neves, 20, km 172<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia+Patriota+Residencial+Europa+Ibi%C3%BAna+SP">Abrir no mapa</a></p>
+<small>Serviços de exemplo: a tabela, as fotos, o horário e as outras unidades entram como vocês enviarem. Demonstração sem vínculo com a barbearia, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></small></footer>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),H='#2a1710',H2='#3f251a';
+const M=[['0','pele'],['1','3 mm'],['2','6 mm'],['3','10 mm'],['4','13 mm'],['T','tesoura']],T=['Raspado','Curto','Topete','Cacheado'],B=['Sem barba','Por fazer','Aparada','Cheia'];
+let m=1,t=2,b=2;
+function rosto(){
+  const w=[0,3,7,12,18,28][m],op=[.13,.5,.8,1,1,1][m];
+  $('cab').innerHTML=m>1?`<path d="M${138-w} 300Q${122-w} 130 250 ${124-w*.4}T${362+w} 300L350 306V200H150V306Z" fill="${H}"/>`:'';
+  $('lad').innerHTML=`<g fill="${H}" opacity="${op}"><path d="M136 300V214Q138 172 164 154L172 206Q154 230 156 300Z"/><path d="M364 300V214Q362 172 336 154L328 206Q346 230 344 300Z"/></g>`;
+  $('top').innerHTML=[
+   `<path d="M146 212Q148 122 250 122T354 212Q330 172 250 172T146 212Z" fill="${H}" opacity=".55"/>`,
+   `<path d="M142 214Q134 100 250 100T358 214Q338 174 250 176T142 214Z" fill="${H}"/>`,
+   `<path d="M144 212Q128 120 176 84Q250 34 338 62Q378 84 356 212Q340 164 268 166Q190 170 144 212Z" fill="${H}"/><path d="M176 132Q214 78 322 88M190 152Q240 108 334 120" fill="none" stroke="${H2}" stroke-width="9" stroke-linecap="round"/>`,
+   `<g fill="${H}">${[[158,176,30],[164,132,34],[204,102,36],[250,90,38],[298,102,36],[336,132,34],[344,176,30],[214,146,32],[252,142,34],[290,146,32]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g><g fill="none" stroke="${H2}" stroke-width="7" stroke-linecap="round"><path d="M186 104q16-16 30 0M238 80q16-14 30 2M290 110q16-14 28 4M216 142q14-14 28 2M268 146q14-12 26 2"/></g>`][t];
+  const f='M136 292Q150 340 190 340Q250 326 310 340Q350 340 364 292V';
+  $('bar').innerHTML=b===0?'':`<path fill-rule="evenodd" d="${b===3?f+'330Q362 462 250 482Q138 462 136 330Z':f+'314Q362 428 250 436Q138 428 136 314Z'}M212 366Q250 352 288 366Q280 394 250 394T212 366Z" fill="${H}" opacity="${b===1?.32:1}"/>`;
+}
+const btn=(a,i,s)=>`<button type="button" data-i="${i}" aria-pressed="${i===s}">${a}</button>`;
+function pinta(){
+  $('m').innerHTML=M.map((x,i)=>btn(x[0]+'<small>'+x[1]+'</small>',i,m)).join('');$('t').innerHTML=T.map((x,i)=>btn(x,i,t)).join('');$('b').innerHTML=B.map((x,i)=>btn(x,i,b)).join('');rosto();
+  const l=m===5?'laterais na tesoura':'máquina '+m+' nas laterais',s=`${l}, ${T[t].toLowerCase()} em cima, ${['sem barba','barba por fazer','barba aparada','barba cheia'][b]}`;
+  $('r').textContent=s[0].toUpperCase()+s.slice(1)+'.';$('z').href='https://wa.me/5511963054659?text='+encodeURIComponent('Olá! Quero marcar um corte: '+s+'. Qual o próximo horário?')}
+for(const [id,f] of [['m',i=>m=i],['t',i=>t=i],['b',i=>b=i]])$(id).onclick=e=>{const x=e.target.closest('button');if(!x)return;f(+x.dataset.i);pinta();$(id).children[+x.dataset.i].focus({preventScroll:true})};
+$('q').innerHTML=['Corte','Barba','Corte e barba','Pezinho','Sobrancelha','Infantil'].map(x=>`<p>${x}<span>preço de vocês</span></p>`).join('');
+pinta();
+}
+</script>
+</body>
+</html>
