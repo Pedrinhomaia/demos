@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isaac Santos Cabeleireiros (demonstração)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Experimente uma cor de cabelo e peça seu horário. Demonstração de site para o Isaac Santos Cabeleireiros, em Belo Horizonte. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#8a2f1c;--e:#5c1a0e;--l:#c4583c;--t:#141111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--t);font:400 18px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:2px solid var(--t);outline-offset:4px}
+.capa{position:relative;height:min(900px,calc(100vh - 42px));min-height:640px;overflow:hidden;border-bottom:1px solid var(--t)}
+.capa h1{position:absolute;inset:26px 0 auto;text-align:center;margin:0;font:500 clamp(58px,15.4vw,236px)/.84 "Bodoni Moda",Didot,serif;letter-spacing:-.035em;white-space:nowrap}
+.capa svg{position:absolute;bottom:-2px;left:50%;height:80%;transform:translateX(-50%)}
+.capa svg path{transition:fill .35s,stroke .35s}
+.ch{position:absolute;max-width:21ch;font-size:19px;line-height:1.4}.ch b{display:block;font:500 34px/1.05 "Bodoni Moda",serif;margin-bottom:8px}
+.a{left:max(4vw,20px);bottom:18%}.b{right:max(4vw,20px);bottom:42%;text-align:right}
+.cores{position:absolute;right:max(4vw,20px);bottom:34px;display:grid;grid-template-columns:repeat(3,48px);gap:10px}
+.cores button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--k);box-shadow:0 0 0 1px #14111155;cursor:pointer}
+.cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--t)}
+.cores p{grid-column:1/-1;text-align:right;font-weight:500}
+.frase{padding:clamp(64px,10vw,150px) max(6vw,20px);font:500 clamp(31px,5.2vw,76px)/1.35 "Bodoni Moda",serif;max-width:1300px;margin:auto}
+.frase select,.frase input{font:inherit;line-height:1.1;color:var(--c);background:none;border:0;border-bottom:2px solid var(--c);border-radius:0;padding:0 2px 4px;max-width:100%;transition:color .35s;-webkit-appearance:none;appearance:none;cursor:pointer;field-sizing:content}
+.frase input{width:6em;cursor:text}.frase option{font:400 18px Jost,sans-serif;color:var(--t)}.frase input::placeholder{color:#a39b98}
+.frase a{display:inline-block;margin-top:44px;font:500 20px/1 Jost,sans-serif;background:var(--t);color:#fff;text-decoration:none;padding:20px 32px}
+.fim{background:var(--c);color:#fff;transition:background .35s;padding:64px max(6vw,20px) 44px}
+.fim.claro{color:var(--t)}
+.fim div{display:flex;flex-wrap:wrap;gap:30px 80px;justify-content:space-between;align-items:end}
+.fim h2{font:500 clamp(40px,6vw,88px)/1 "Bodoni Moda",serif;margin:0}
+.fim .p{font-size:15px;margin-top:48px;max-width:76ch}
+.aviso{font-size:14px;text-align:center;padding:8px 20px;border-bottom:1px solid var(--t)}
+@media(max-width:760px){.capa{height:760px}.capa h1{white-space:normal;font-size:27vw;line-height:.78;inset:22px 0 auto}.capa svg{height:56%;left:46%;bottom:-2px}.ch.a{display:none}.ch.b{inset:206px 0 auto;max-width:none;text-align:center}.ch.b b{font-size:26px;margin:0}.ch.b span{display:none}.cores{inset:248px 0 auto;justify-content:center;grid-template-columns:repeat(6,44px)}.cores button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial do Isaac Santos Cabeleireiros.</p>
+<section class="capa"><h1>Isaac Santos</h1>
+<svg viewBox="60 60 440 470" role="img" aria-label="Retrato de perfil com cabelo comprido na cor escolhida">
+<path d="M150 532V404Q92 372 98 262Q106 116 262 104Q414 96 440 226Q452 288 486 330Q496 346 474 354L452 360Q458 430 424 440Q396 446 366 440L372 532Z" fill="#dc9a78"/><path d="M366 440L372 532H300Q330 470 300 420Q330 440 366 440Z" fill="#b97353"/>
+<path d="M438 220Q420 70 256 70Q70 78 62 268Q56 380 92 440Q60 480 66 532H262Q300 420 236 340Q300 340 322 262Q380 268 438 220Z" fill="var(--c)"/>
+<path d="M236 340Q300 340 322 262Q250 268 200 230Q240 300 170 380Q130 440 150 532H262Q300 420 236 340Z" fill="var(--e)"/>
+<g fill="none" stroke="var(--l)" stroke-width="7" stroke-linecap="round"><path d="M104 256Q116 138 232 106"/><path d="M130 262Q146 168 254 134"/><path d="M166 254Q190 184 280 164"/><path d="M90 320Q88 400 116 446"/><path d="M112 330Q112 396 134 430"/><path d="M96 480Q92 500 94 526"/></g>
+<path d="M392 262q18-10 34 2" fill="none" stroke="#3b1a10" stroke-width="6" stroke-linecap="round"/><path d="M384 238q24-16 48-2" fill="none" stroke="var(--e)" stroke-width="6" stroke-linecap="round"/><path d="M430 384q14 7 30-2" fill="none" stroke="#a8322b" stroke-width="9" stroke-linecap="round"/><circle cx="318" cy="352" r="8" fill="#d8b24a"/></svg>
+<p class="ch a"><b>Sua próxima cor</b>Toque nas amostras e veja no retrato antes de marcar.</p>
+<p class="ch b"><b id="nm">Ruivo cobre</b><span>em Belo Horizonte</span></p>
+<div class="cores" id="cs"></div></section>
+<form class="frase" id="f" onsubmit="return false">
+Oi, Isaac. Aqui é <input id="n" aria-label="Seu nome" placeholder="seu nome" autocomplete="given-name">. Quero <select id="s" aria-label="Serviço"><option>um corte</option><option>uma coloração</option><option>mechas</option><option>um tratamento</option><option>uma escova</option><option>um penteado</option></select><span id="cor"></span>, de preferência <select id="d" aria-label="Dia"><option>durante a semana</option><option>na sexta</option><option>no sábado</option></select>, <select id="h" aria-label="Período"><option>de manhã</option><option>à tarde</option><option>no fim do dia</option></select>.
+<br><a id="z" target="_blank" rel="noopener">Mandar no WhatsApp</a></form>
+<footer class="fim" id="fim"><div><h2>Sion, Belo Horizonte</h2><p>Rua Panamá, 44, loja 01<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Panam%C3%A1+44+Sion+Belo+Horizonte">Abrir no mapa</a></p></div>
+<p class="p">Serviços de exemplo: a lista, as fotos dos trabalhos, os preços e o horário serão os que vocês enviarem. Demonstração sem vínculo com o salão, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement.style;
+const C=[['Ruivo cobre','#a63a1e','#6b200e','#e0764f'],['Castanho','#5a3422','#371c10','#8f5c40'],['Preto azulado','#1d2433','#0d111b','#47546f'],['Loiro mel','#c98f35','#94611a','#efc677'],['Platinado','#d9cfbf','#ab9f8c','#f6f0e5'],['Rosa','#d8568a','#9c2d5b','#f69abd']];let k=0;
+$('cs').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}" style="--k:${c[1]}" aria-label="${c[0]}"></button>`).join('');
+function pinta(){const c=C[k];R.setProperty('--c',c[1]);R.setProperty('--e',c[2]);R.setProperty('--l',c[3]);$('nm').textContent=c[0];$('fim').classList.toggle('claro',k===3||k===4);
+  document.querySelector('.frase').style.setProperty('--c',k===4?c[2]:c[1]);
+  [...$('cs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  const cor=/coloração|mechas/.test($('s').value)?' em tom '+c[0].toLowerCase():'';$('cor').textContent=cor;const n=$('n').value.trim();
+  $('z').href='https://wa.me/5531999924589?text='+encodeURIComponent(`Oi, Isaac! ${n?'Aqui é '+n+'. ':''}Quero ${$('s').value}${cor}, de preferência ${$('d').value}, ${$('h').value}. Tem horário?`)}
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;$('s').value='uma coloração';pinta()}};
+$('f').addEventListener('input',pinta);$('s').value='uma coloração';pinta();
+}
+</script>
+</body>
+</html>
