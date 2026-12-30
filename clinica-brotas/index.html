@@ -5,72 +5,108 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clínica Brotas (demonstração)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Procure o exame ou a consulta e escolha o dia. Demonstração de site para a Clínica Brotas, em Brotas de Macaúbas. Não é o site oficial.">
+<meta name="description" content="Marque o exame ou a consulta, escolha o dia e peça o horário. Demonstração de site para a Clínica Brotas, em Brotas de Macaúbas. Não é o site oficial.">
+<meta name="theme-color" content="#0b3b3c">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Clínica Brotas: o que o médico pediu?">
+<meta property="og:description" content="Prévia de site feita por Pedro Maia. Marque o exame, escolha o dia e peça o horário.">
+<meta property="og:url" content="https://pedrinhomaia.github.io/demos/clinica-brotas/">
+<meta property="og:image" content="https://pedrinhomaia.github.io/demos/clinica-brotas/capa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="exames.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--v:#006d77;--e:#06363c;--c:#e2f4f3;--a:#ffcf56}
+:root{color-scheme:light;--e:#0b3b3c;--t:#00696b;--m:#dcece6;--g:clamp(18px,4.4vw,64px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--e);font:400 20px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-p,h1,h2{margin:0}h1,h2{line-height:1.12;text-wrap:balance}a{color:var(--v)}button,input{font:inherit;color:inherit}
-:focus-visible{outline:4px solid var(--a);outline-offset:2px}
-.w{max-width:1020px;margin:auto;padding-inline:20px}
-.aviso{font-size:15px;text-align:center;padding:8px 20px;background:var(--e);color:#fff}
-.cab .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;padding-block:18px}
-.cab b{font-size:26px}.cab span{font-weight:700;padding:6px 16px;border-radius:999px;background:#eceff0}.cab .on{background:#d3f1dc;color:#0c5a2a}
-.busca{background:var(--v);color:#fff;padding:52px 0 104px}
-.busca h1{font-size:clamp(34px,5vw,56px);max-width:18ch}
-.busca label{display:block;margin:20px 0 8px}
-.busca input{width:100%;min-height:72px;border:0;border-radius:14px;padding:0 24px;font-size:24px;background:#fff;color:var(--e)}
-.lista{margin-top:-64px;background:#fff;border-radius:18px;box-shadow:0 10px 40px #06363c2e;padding:10px;position:relative}
-.lista button{display:flex;align-items:center;gap:18px;width:100%;min-height:76px;padding:12px 18px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer}
-.lista button:hover{background:var(--c)}.lista button[aria-pressed=true]{background:var(--c);font-weight:700}
-.lista i{flex:none;width:32px;height:32px;border:3px solid var(--v);border-radius:8px;display:grid;place-items:center}
-.lista [aria-pressed=true] i{background:var(--v)}.lista [aria-pressed=true] i::after{content:"";width:15px;height:8px;border:solid #fff;border-width:0 0 4px 4px;transform:rotate(-45deg) translate(1px,-2px)}
-.lista small{display:block;font-size:17px;font-weight:400;color:#3f6166}.vazio{padding:24px 18px}
-section.q{padding:56px 0}h2{font-size:clamp(28px,3.6vw,40px)}
-.sem{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}
-.dia{display:grid;gap:8px;align-content:start;text-align:center}
-.dia b{font-size:22px;line-height:1.2}.dia b small{display:block;font-size:17px;font-weight:400}
-.dia button,.dia span{min-height:78px;border-radius:12px;border:2px solid var(--v);background:#fff;cursor:pointer;line-height:1.25;padding:8px 4px;font-weight:700}
-.dia button small{display:block;font-weight:400;font-size:16px}
-.dia button[aria-pressed=true]{background:var(--v);color:#fff}
-.dia span{border:2px dashed #b9cdcf;color:#4f6c70;font-weight:400;font-size:16px;display:grid;place-items:center;cursor:default}
-.env{background:var(--a);padding:34px 0}.env .w{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
-.env p{flex:1 1 380px;font-size:22px}.env a{background:var(--e);color:#fff;text-decoration:none;font-weight:700;padding:20px 30px;border-radius:14px;font-size:21px}
-.ond{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.ond p{margin-top:12px}
-.not{font-size:16px;color:#3f6166;padding-bottom:40px}
-@media(max-width:760px){.sem{grid-template-columns:minmax(0,1fr);gap:0}.dia{grid-template-columns:98px repeat(2,minmax(0,1fr));align-items:center;padding:10px 0;border-bottom:1px solid #cfe0e1;text-align:left}.dia button,.dia span{text-align:center;min-height:68px}.ond{grid-template-columns:minmax(0,1fr)}.busca input{font-size:20px;padding:0 18px}.env a{width:100%;text-align:center}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--m);color:var(--e);font:400 20px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+p,h1,h2{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:4px solid #c8102e;outline-offset:3px}
+.w{max-width:1360px;margin:auto}
+.aviso{background:var(--e);color:#e2f2ee;font-size:15px;line-height:1.4;text-align:center;padding:9px 16px}
+.cab{padding:20px var(--g) 0}.cab .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.cab b{font-size:26px}.cab span{font-weight:700;display:flex;align-items:center;gap:10px}
+.cab span::before{content:"";width:14px;height:14px;border-radius:50%;background:#c8102e}.cab .on::before{background:#00875a}
+
+.alto{padding:clamp(26px,5vh,58px) var(--g) 0}
+.alto .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(30px,5vw,90px);align-items:end}
+h1{font-size:clamp(46px,6.7vw,108px)}
+.alto label{display:block;font-weight:700;margin-bottom:8px}
+#b{width:100%;min-height:70px;border:3px solid var(--e);border-radius:12px;background:#fff;padding:8px 20px;font-size:24px}#b::placeholder{color:#52706f}
+
+.lista{padding:clamp(12px,3vh,34px) var(--g) clamp(40px,5vw,70px)}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ex button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border:4px solid transparent;border-radius:26px;background:none;padding:0 14px 18px;text-align:left;line-height:1.25;transition:background .2s,border-color .15s,opacity .2s}
+.ex button:hover{background:#cfe5dd}
+.ex button>i{display:block;aspect-ratio:1/.86;background:url(exames.webp) no-repeat;background-size:400% 232.56%;margin:0 -8px 4px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.ex button:hover>i{transform:translateY(-6px)}
+.ex b{display:block;font-size:24px;line-height:1.12;margin-bottom:4px}
+.ex [aria-pressed=true]{background:#fff;border-color:var(--t)}
+.ex button::after{content:"";position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:3px solid var(--e);background:#ffffffb0}
+.ex [aria-pressed=true]::after{border-color:var(--t);background:var(--t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l5 5L19 7' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/84%}
+.vazio{font-size:22px;padding:26px 0;grid-column:1/-1}
+
+.marca{background:#fff;padding:clamp(44px,5.4vw,84px) var(--g)}
+.marca .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px clamp(34px,5vw,84px);align-items:start}
+h2{font-size:clamp(36px,4.3vw,64px);margin-bottom:22px}
+.sem{border-top:3px solid var(--e)}
+.dia{display:grid;grid-template-columns:minmax(118px,1fr) 1.3fr 1.3fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #a9c4bc}
+.dia b{font-size:22px;line-height:1.15}.dia small{display:block;font-weight:400;font-size:17px}
+.dia button{min-height:62px;border:2px solid var(--e);border-radius:10px;background:#fff;padding:5px 8px;font-weight:700;line-height:1.2;transition:background .15s}.dia button small{font-size:16px}
+.dia button:hover{background:var(--m)}.dia [aria-pressed=true],.dia [aria-pressed=true]:hover{background:var(--t);border-color:var(--t);color:#fff}
+.dia span{color:#46615f;font-size:18px;text-align:center}
+.ped{background:var(--e);color:#fff;border-radius:26px;padding:clamp(24px,2.8vw,40px);position:sticky;top:20px}
+.ped h2{font-size:34px;margin-bottom:16px}.ped ul{list-style:none;margin:0;padding:0;border-top:2px solid #6fa39b}
+.ped li{padding:11px 0;border-bottom:1px solid #3f706c;font-weight:700;font-size:21px;line-height:1.25}.ped li.f{font-weight:400}
+.bt{display:flex;align-items:center;justify-content:center;min-height:70px;margin-top:22px;padding:10px 20px;border-radius:12px;background:#fff;color:var(--e);font-weight:700;font-size:23px;line-height:1.2;text-align:center;text-decoration:none;transition:background .15s}.bt:hover{background:#c3e9df}
+.ped .o{font-size:18px;margin-top:14px;color:#dcece6}
+
+.onde{padding:clamp(44px,5.4vw,84px) var(--g)}.onde .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(34px,5vw,84px)}
+.onde p{font-size:22px}.onde p+p{margin-top:12px}.onde a{font-weight:700}
+.not{background:var(--e);color:#dcece6;font-size:16px;padding:26px var(--g) 32px}.not span{display:block}
+
+@media(max-width:900px){
+.alto .w,.marca .w,.onde .w{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(42px,12.4vw,84px)}#b{font-size:21px;min-height:64px;padding:8px 16px}
+.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ex button{padding:0 9px 14px;border-radius:20px;font-size:17px}.ex b{font-size:21px}.ex button::after{width:34px;height:34px;right:8px;top:8px}
+.ped{position:static}}
+@media(max-width:420px){.dia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dia b{grid-column:1/-1}.dia b small{display:inline;margin-left:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Clínica Brotas.</p>
 <header class="cab"><div class="w"><b>Clínica Brotas</b><span id="st"></span></div></header>
-<section class="busca"><div class="w"><h1>Qual exame ou consulta você procura?</h1><label for="b">Escreva o nome ou marque na lista</label><input id="b" type="search" placeholder="Exemplo: urina" autocomplete="off"></div></section>
-<div class="w"><div class="lista" id="l" aria-live="polite"></div></div>
-<section class="q"><div class="w"><h2>Que dia fica melhor?</h2><div class="sem" id="s"></div></div></section>
-<section class="env"><div class="w"><p id="r" aria-live="polite"></p><a id="z" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div></section>
-<section class="q"><div class="w ond"><div><h2>Onde fica</h2><p>Rua Padre Carrilho, 85, Centro<br>Brotas de Macaúbas, Bahia</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Padre+Carrilho+85+Brotas+de+Maca%C3%BAbas+BA">Abrir no mapa</a></p></div>
+<main>
+<section class="alto"><div class="w"><h1>O que o médico pediu?</h1><div><label for="b">Escreva o nome do exame ou toque na figura</label><input id="b" type="search" placeholder="Exemplo: urina" autocomplete="off"></div></div></section>
+<section class="lista"><div class="w ex" id="l"></div></section>
+<section class="marca"><div class="w"><div><h2>Que dia fica melhor?</h2><div class="sem" id="s"></div></div>
+<div class="ped"><h2>Seu pedido</h2><div id="r" aria-live="polite"></div><a class="bt" id="z" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><p class="o">A clínica confirma o horário e o preparo na conversa.</p></div></div></section>
+<section class="onde"><div class="w"><div><h2>Onde fica</h2><p>Rua Padre Carrilho, 85, Centro<br>Brotas de Macaúbas, Bahia</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Padre+Carrilho+85+Brotas+de+Maca%C3%BAbas+BA">Abrir no mapa</a></p></div>
 <div><h2>Telefone e horário</h2><p><a href="tel:+5577991465188">(77) 99146-5188</a></p><p>Segunda a sexta, das 7h às 12h e das 14h às 17h.<br>Sábado, das 7h às 11h.</p></div></div></section>
-<p class="w not">Lista e horários vieram de cadastro público de saúde e precisam da confirmação da clínica. O pedido não garante o horário: a clínica confirma na conversa. Demonstração sem vínculo com a Clínica Brotas, criada por Pedro Maia. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p>
+</main>
+<p class="not"><span class="w">Lista e horários vieram de cadastro público de saúde e precisam da confirmação da clínica. O pedido não garante o horário. As imagens são ilustrações feitas para esta prévia. Demonstração sem vínculo com a Clínica Brotas, criada por Pedro Maia. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></span></p>
 <script>
 {
 const $=i=>document.getElementById(i);
-const X=[['Consulta','Diga a especialidade na conversa','medico atendimento'],['Exames bioquímicos','Como glicose e colesterol','sangue glicemia diabetes'],['Exames hormonais','Como os da tireoide','sangue tsh'],['Exame de urina','Uroanálise','xixi'],['Exame de fezes','Coprológico','parasitologico'],['Exames sorológicos','Pesquisa de anticorpos no sangue','sangue'],['Exames microbiológicos','Como culturas','cultura bacteria'],['Outro exame','Mande a foto do pedido médico','pedido receita']];
+const X=[['Consulta','Diga a especialidade na conversa','medico atendimento doutor'],['Exames bioquímicos','Como glicose e colesterol','sangue glicemia diabetes'],['Exames hormonais','Como os da tireoide','sangue tsh hormonio'],['Exame de urina','Uroanálise','xixi'],['Exame de fezes','Coprológico','parasitologico'],['Exames sorológicos','Pesquisa de anticorpos no sangue','sangue'],['Exames microbiológicos','Como culturas','cultura bacteria'],['Outro exame','Mande a foto do pedido médico','pedido receita']];
 const sel=new Set();let quando='';
 const sem=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function lista(){const t=sem($('b').value.trim()),v=X.map((x,i)=>i).filter(i=>!t||sem(X[i].join(' ')).includes(t));
-  $('l').innerHTML=v.length?v.map(i=>`<button type="button" data-i="${i}" aria-pressed="${sel.has(i)}"><i></i><span>${X[i][0]}<small>${X[i][1]}</small></span></button>`).join(''):'<p class="vazio">Não achei esse nome. Escolha "Outro exame" e pergunte na conversa. <button type="button" data-i="7" aria-pressed="false"><i></i><span>Outro exame</span></button></p>'}
+function lista(){const t=sem($('b').value.trim()),v=X.map((x,i)=>i).filter(i=>!t||sem(X[i].join(' ')).includes(t)),bo=i=>`<button type="button" data-i="${i}" aria-pressed="${sel.has(i)}"><i style="background-position:${i%4*33.3333}% ${i>3?93.9:6.1}%"></i><b>${X[i][0]}</b>${X[i][1]}</button>`;
+  $('l').innerHTML=v.length?v.map(bo).join(''):'<p class="vazio">Não achei esse nome. Escolha "Outro exame" e pergunte na conversa.</p>'+bo(7)}
 $('b').oninput=lista;
 $('l').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));res()};
 function res(){const n=[...sel].sort().map(i=>X[i][0]);
-  $('r').innerHTML=n.length||quando?`<strong>${n.join(', ')||'Falta escolher o exame ou a consulta'}</strong>${quando?'<br>'+quando:'<br>Falta escolher o dia'}`:'Marque o que precisa e o melhor dia. A mensagem sai pronta.';
+  $('r').innerHTML='<ul>'+(n.length?n.map(x=>`<li>${x}</li>`).join(''):'<li class="f">Escolha o exame ou a consulta</li>')+(quando?`<li>${quando[0].toUpperCase()+quando.slice(1)}</li>`:'<li class="f">Escolha o melhor dia</li>')+'</ul>';
   $('z').href='https://wa.me/5577991465188?text='+encodeURIComponent('Olá! '+(n.length?'Gostaria de marcar:\n'+n.map(x=>'- '+x).join('\n'):'Gostaria de marcar um horário.')+(quando?'\nMelhor dia: '+quando+'.':''))}
 const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Bahia',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
 const hoje=new Date(p.year,p.month-1,p.day,12),m=p.hour*60+p.minute,D=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const ab=d=>d===0?[]:d===6?[[420,660]]:[[420,720],[840,1020]],on=ab(hoje.getDay()).some(f=>m>=f[0]&&m<f[1]);
+const feriado=d=>['1/1','21/4','1/5','7/9','12/10','2/11','15/11','20/11','25/12'].includes(d.getDate()+'/'+(d.getMonth()+1));
+const ab=d=>d.getDay()===0||feriado(d)?[]:d.getDay()===6?[[420,660]]:[[420,720],[840,1020]],on=ab(hoje).some(f=>m>=f[0]&&m<f[1]);
 $('st').textContent=on?'Aberta agora':'Fechada agora';$('st').classList.toggle('on',on);
-let h='',n=0;for(let k=1;n<6;k++){const d=new Date(hoje);d.setDate(d.getDate()+k);const w=d.getDay();if(!w)continue;n++;const dt=d.getDate()+'/'+(d.getMonth()+1),q=`${D[w].toLowerCase()}, ${dt}`;
+let h='',n=0;for(let k=1;n<6;k++){const d=new Date(hoje);d.setDate(d.getDate()+k);const w=d.getDay();if(!ab(d).length)continue;n++;const dt=d.getDate()+'/'+(d.getMonth()+1),q=`${D[w].toLowerCase()}, ${dt}`;
   h+=`<div class="dia"><b>${D[w]}<small>${dt}</small></b><button type="button" aria-pressed="false" data-q="${q}, de manhã">Manhã<small>7h às ${w===6?11:12}h</small></button>${w===6?'<span>Sem tarde</span>':`<button type="button" aria-pressed="false" data-q="${q}, à tarde">Tarde<small>14h às 17h</small></button>`}</div>`}
 $('s').innerHTML=h;
 $('s').onclick=e=>{const b=e.target.closest('button');if(!b)return;quando=quando===b.dataset.q?'':b.dataset.q;$('s').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.q===quando));res()};
