@@ -5,81 +5,116 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonico Auto Car (demonstração)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Toque na luz que acendeu no painel e chame a oficina. Demonstração de site para a Tonico Auto Car, em Macapá. Não é o site oficial.">
+<meta name="description" content="Toque na luz que acendeu no painel, veja a peça e chame a oficina. Demonstração de site para a Tonico Auto Car, em Macapá. Não é o site oficial.">
+<meta name="theme-color" content="#101314">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Tonico Auto Car: acendeu uma luz no painel?">
+<meta property="og:description" content="Prévia de site feita por Pedro Maia. Toque na luz, veja a peça e chame a oficina.">
+<meta property="og:url" content="https://pedrinhomaia.github.io/demos/tonico-auto-car/">
+<meta property="og:image" content="https://pedrinhomaia.github.io/demos/tonico-auto-car/capa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="pecas.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--t:#dfe7ea;--l:#b9f2d0;--am:#ffb21a;--ve:#ff4336}
+:root{color-scheme:light;--p:#101314;--c:#c6cbce;--v:#ff3b2a;--a:#ffb21a;--k:#ffb21a;--g:clamp(18px,4.4vw,68px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#22282b;color:var(--t);font:500 17px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
-p,h1,h2{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}h1,h2{font-weight:700;line-height:1.08;text-wrap:balance}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.aviso{font-size:14px;text-align:center;padding:8px 20px;background:#0c0e0f}
-.vidro{height:clamp(150px,24vh,250px);background:linear-gradient(#7cc4e4,#dff1ee 72%,#58655a 72%,#3d4841);position:relative;overflow:hidden}
-.vidro svg{position:absolute;inset:0;width:100%;height:100%}
-.vidro b{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#15191b;color:#fff;border-radius:12px;padding:9px 24px;font-size:20px;white-space:nowrap}
-.painel{background:linear-gradient(#2f373b,#14181a 90px);border-radius:50% 50% 0 0/70px 70px 0 0;margin-top:-44px;position:relative;padding:52px max(3vw,14px) 44px}
-.painel h1{text-align:center;font-size:clamp(28px,4vw,50px);margin-bottom:22px;padding-inline:8vw}
-.inst{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center}
-.rel{width:100%;max-width:290px;justify-self:center;display:block}.rel .ag{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:120px 120px}
-.lz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.lz button{border:0;border-radius:12px;background:#0b0e0f;padding:12px 4px 10px;font-size:15px;line-height:1.15;color:#8d999e;display:grid;justify-items:center;gap:6px;min-height:92px;align-content:center}
-.lz svg{width:42px;height:42px;fill:none;stroke:#48545a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.lz [aria-pressed=true]{color:#fff;background:#1b1512}.lz [aria-pressed=true] svg{stroke:var(--k);filter:drop-shadow(0 0 7px var(--k))}
-.lcd{background:var(--l);color:#0c2a19;border-radius:10px;padding:16px 20px;margin-top:12px;box-shadow:inset 0 3px 10px #0a3a2055;min-height:112px}
-.lcd b{display:block;font-size:20px;line-height:1.25}
-.cons{background:#14181a;padding:4px max(3vw,14px) 60px}.cons>div{max-width:1180px;margin:auto;background:#262d31;border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
-.cons h2{grid-column:1/-1;font-size:28px}label{display:block;margin-bottom:6px}
-select,input{width:100%;min-height:52px;font:inherit;color:#fff;background:#0b0e0f;border:2px solid #48545a;border-radius:10px;padding:8px 14px}
-.part{display:flex;align-items:center;gap:18px;color:#fff;font-weight:700;text-decoration:none;font-size:19px;line-height:1.2}
-.part i{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6a55,#b3170d 70%);border:7px solid #cfd8dc;box-shadow:0 5px 14px #000a;display:grid;place-items:center;font:700 15px/1.05 "Chakra Petch";text-align:center}
-.placa{background:#22282b;padding:60px max(4vw,18px) 40px;display:flex;flex-wrap:wrap;gap:30px 60px;align-items:center;justify-content:center}
-.plc{background:#fff;color:#111;border:5px solid #111;border-radius:14px;overflow:hidden;text-align:center;width:min(420px,100%)}
-.plc span{display:block;background:#1041a8;color:#fff;font-size:17px;padding:4px}.plc strong{display:block;font-size:clamp(46px,9vw,74px);line-height:1.15;letter-spacing:.03em}
-.placa p{font-size:19px}.nt{font-size:14px;color:#aab6ba;text-align:center;padding:0 20px 34px;max-width:86ch;margin:auto}
-@media(max-width:860px){.inst{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meio{grid-column:1/-1;grid-row:1}.rel{max-width:190px}.cons>div{grid-template-columns:minmax(0,1fr);padding:22px}.painel h1{padding-inline:4vw}}
-@media(max-width:420px){.lz button{font-size:13px}.lz svg{width:36px;height:36px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--p);color:var(--p);font:500 18px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+p,h1,h2{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,.t{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.9;text-transform:uppercase;letter-spacing:-.005em}
+:focus-visible{outline:3px solid #0a58ff;outline-offset:3px}.painel :focus-visible,footer :focus-visible{outline-color:#fff}
+.aviso{background:var(--p);color:#d5dcdf;font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
+
+.box{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(60% 80% at 66% 40%,#e6eaec 0,#c6cbce 60%,#a4abaf 100%);height:max(430px,min(calc(100svh - 38px - 196px),760px))}
+.box::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1000'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='5'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .38 0 0 0 0 .4 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='1800' height='1000' filter='url(%23n)'/%3E%3C/svg%3E") 50% 0/max(100%,1800px) auto}
+.box .in{height:100%;max-width:1500px;margin:auto;padding:clamp(20px,3.6vh,40px) var(--g) 26px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.marca{font-size:28px;letter-spacing:.01em;margin-bottom:clamp(8px,2vh,20px)}
+h1{font-size:clamp(58px,min(8.6vw,17.5vh),150px);width:5.3em;max-width:100%}
+.peca{position:absolute;z-index:-1;right:max(-3vw,-40px);bottom:-3%;height:108%;aspect-ratio:1080/900;background:url(pecas.webp) no-repeat;background-size:200% 400%}
+.peca.sai{animation:sai .3s ease-in both}.peca.entra{animation:entra .5s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes sai{to{transform:translateX(-12%) rotate(-5deg);opacity:0}}@keyframes entra{from{transform:translateX(38%) rotate(7deg);opacity:0}}
+.diz{max-width:26em}.diz b{display:block;font-size:clamp(28px,2.7vw,42px);line-height:1;margin-bottom:8px}.diz p{font-size:20px;line-height:1.4}
+.sel{display:inline-block;background:var(--p);color:var(--k);font-weight:600;font-size:17px;padding:5px 12px;border-radius:3px;margin-bottom:12px}
+
+/* painel do carro */
+.painel{position:relative;z-index:2;background:linear-gradient(#2b3134 0,#14181a 14%,#0b0d0e 100%);color:#dfe6e8;padding:14px var(--g) 18px;border-top:3px solid #49535a}
+.lz{max-width:1500px;margin:auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:#050606;border-radius:22px;box-shadow:inset 0 3px 12px #000,0 1px 0 #49535a;padding:8px}
+.lz button{border:0;background:none;border-radius:16px;padding:14px 2px 12px;font-weight:600;line-height:1.1;color:#aab5b9;transition:color .15s}
+.lz svg{display:block;width:clamp(44px,4.8vw,68px);margin:0 auto 10px;fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .15s,filter .15s}
+.lz button:hover{color:#fff}.lz button:hover svg{opacity:.8}
+.lz [aria-pressed=true]{color:#fff;background:radial-gradient(60% 62% at 50% 38%,color-mix(in srgb,var(--k) 30%,transparent),transparent)}
+.lz [aria-pressed=true] svg{opacity:1;filter:drop-shadow(0 0 5px var(--k)) drop-shadow(0 0 16px var(--k));animation:pisca .8s steps(1) 1}
+@keyframes pisca{0%,50%{opacity:1}25%,75%{opacity:.2}}
+
+.ficha{background:var(--a);padding:clamp(48px,6.4vw,96px) var(--g)}
+.ficha>div{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px clamp(36px,6vw,110px);align-items:start}
+.ficha h2{font-size:clamp(56px,7.6vw,128px)}
+.ficha label{display:block;font-weight:600;margin-bottom:6px}
+.ficha input,.ficha select{width:100%;min-height:62px;border:3px solid var(--p);border-radius:4px;background:#fff;padding:8px 16px;font-size:20px;margin-bottom:18px}
+.ficha input::placeholder{color:#5c666a}
+.msg{font-size:20px;line-height:1.4;border-top:3px solid var(--p);padding:16px 0;margin-top:4px;white-space:pre-line}
+.bt{display:flex;align-items:center;justify-content:center;min-height:66px;padding:12px 24px;border-radius:4px;background:var(--p);color:#fff;font-weight:600;font-size:21px;text-decoration:none;text-align:center;transition:background .15s,transform .12s}.bt:hover{background:#2c3437}.bt:active{transform:scale(.985)}
+
+footer{background:#3b4245;color:#fff}
+.rua{position:relative;padding:clamp(44px,6vw,84px) var(--g) 0;max-width:1636px;margin:auto}
+.rua h2{font-size:clamp(56px,11.2vw,190px);line-height:1}
+.faixa{height:16px;margin:clamp(22px,3vw,40px) 0;background:repeating-linear-gradient(90deg,var(--a) 0 min(13vw,150px),transparent 0 min(20vw,230px))}
+.rua div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 60px;font-size:20px;padding-bottom:36px}
+.nt{background:var(--p);color:#c9d2d5;font-size:15px;font-weight:400;padding:26px var(--g) 32px}.nt span{display:block;max-width:1500px;margin:auto}
+
+@media(max-width:820px){
+.box{height:auto}.box .in{padding:18px var(--g) 14px;display:block}.marca{font-size:24px;margin-bottom:8px}h1{font-size:min(17.6vw,104px);width:auto}
+.peca{position:relative;right:auto;bottom:auto;height:auto;width:min(88%,560px);margin:-6% auto -5% 12%;z-index:0}
+.diz{position:relative;min-height:150px}.diz p{font-size:18px}
+.painel{padding:10px 10px 14px}.lz{grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;border-radius:16px}.lz button{padding:10px 0 9px;font-size:16px}.lz svg{width:42px;margin-bottom:6px}
+.ficha>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.peca,.lz [aria-pressed=true] svg{animation:none!important}*{transition:none!important}}
 </style>
 </head>
 <body>
 <p class="aviso">Demonstração feita por Pedro Maia. Não é o site oficial da Tonico Auto Car.</p>
-<div class="vidro"><svg viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180Q80 120 170 168T380 160T610 172T830 158T1040 170T1200 150V184H0Z" fill="#2f7d4d"/><path d="M0 180H1200V250H0Z" fill="#454d50"/><path d="M590 184H610L628 250H572Z" fill="#ffd24a"/><path d="M0 180H1200V186H0Z" fill="#6f7c74"/></svg><b>Tonico Auto Car</b></div>
 <main>
-<section class="painel"><h1>Qual luz acendeu no painel?</h1><div class="inst">
-<svg class="rel" viewBox="0 0 240 240" aria-hidden="true" id="g1"></svg>
-<div class="meio"><div class="lz" id="l"></div><div class="lcd" id="d" aria-live="polite"></div></div>
-<svg class="rel" viewBox="0 0 240 240" aria-hidden="true" id="g2"></svg></div></section>
-<section class="cons"><div><h2>Conte mais e dê a partida</h2>
-<div><label for="c">Carro e ano</label><input id="c" placeholder="Exemplo: Gol 2015"></div>
-<div><label for="s">Percebeu mais alguma coisa?</label><select id="s"><option value="">Só a luz</option><option>Barulho ao frear</option><option>Barulho na suspensão</option><option>Motor falhando</option><option>Vazamento embaixo do carro</option><option>Carro não liga</option></select></div>
-<a class="part" id="z" target="_blank" rel="noopener"><i>LIGAR<br>ZAP</i>Mandar para a oficina no WhatsApp</a></div></section>
+<section class="box"><div class="in">
+<div><p class="marca t">Tonico Auto Car</p><h1>Acendeu uma luz no painel?</h1></div>
+<div class="peca" id="p" role="img"></div>
+<div class="diz" id="d" aria-live="polite"></div>
+</div></section>
+<section class="painel" aria-label="Luzes do painel"><div class="lz" id="l"></div></section>
+<section class="ficha"><div>
+<h2>Chegue com a conversa adiantada</h2>
+<div><label for="c">Carro e ano</label><input id="c" placeholder="Exemplo: Gol 2015" autocomplete="off">
+<label for="s">Percebeu mais alguma coisa?</label><select id="s"><option value="">Só a luz</option><option>Barulho ao frear</option><option>Barulho na suspensão</option><option>Motor falhando</option><option>Vazamento embaixo do carro</option><option>Carro não liga</option></select>
+<p class="msg" id="m"></p><a class="bt" id="z" target="_blank" rel="noopener">Mandar no WhatsApp da oficina</a></div>
+</div></section>
 </main>
-<footer><div class="placa"><div class="plc"><span>MACAPÁ, AP</span><strong>TONICO</strong></div><p>Rua Liberdade, 468<br>Renascer, Macapá<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Liberdade+468+Renascer+Macap%C3%A1+AP">Abrir no mapa</a></p></div>
-<p class="nt">As orientações são gerais e não substituem o manual do carro nem a avaliação do mecânico. Serviços, fotos e horário serão os que vocês enviarem. Demonstração sem vínculo com a oficina, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></p></footer>
+<footer><div class="rua"><h2>Macapá, latitude zero</h2><p class="faixa" aria-hidden="true"></p><div><p>Rua Liberdade, 468, Renascer</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Liberdade+468+Renascer+Macap%C3%A1+AP">Abrir no mapa</a></p></div></div>
+<p class="nt"><span>As orientações são gerais e não substituem o manual do carro nem a avaliação do mecânico. Serviços, fotos e horário entram como vocês enviarem. As imagens são ilustrações feitas para esta prévia. Demonstração sem vínculo com a oficina, criada por Pedro Maia com informações públicas. <a href="mailto:contato.pedromaiam@gmail.com">contato.pedromaiam@gmail.com</a></span></p></footer>
 <script>
 {
-const $=i=>document.getElementById(i),V='#ff4336',A='#ffb21a';
+const $=i=>document.getElementById(i),V='#ff3b2a',A='#ffb21a',G='#46d483';
+// rótulo, cor, desenho, nome, orientação, resumo, imagem, descrição da imagem
 const L=[
-['Óleo',V,'<path d="M4 22h8l4 4h12l12-8-8 18H14V26M18 26v-5h8v5M14 21h16"/><path d="M42 28q3 5 0 6q-3-1 0-6"/>','Pressão do óleo','Pare em local seguro e desligue o motor.'],
-['Motor',A,'<path d="M10 18h6l4-5h12v5h5v5h5v-4h3v16h-3v-4h-5v6H18l-4-5h-4zM5 20v12M20 9h10"/>','Injeção eletrônica','Evite forçar o carro e marque um diagnóstico. Se piscar, pare.'],
-['Bateria',V,'<path d="M6 14h36v24H6zM12 14V9h7v5M29 14V9h7v5M12 26h8M28 26h8M32 22v8"/>','Carga da bateria','O carro pode apagar. Venha logo ou chame a oficina.'],
-['Temperatura',V,'<path d="M24 6v22M24 10h8M24 17h8M6 38q5-5 9 0t9 0t9 0t9 0"/><circle cx="24" cy="31" r="5"/>','Motor quente','Pare e desligue. Não abra o reservatório com o motor quente.'],
-['Freio',V,'<circle cx="24" cy="24" r="13"/><path d="M7 12q-6 12 0 24M41 12q6 12 0 24M24 16v10M24 31v1"/>','Sistema de freio','Veja se o freio de mão está solto. Se continuar acesa, não rode.'],
-['ABS',A,'<circle cx="24" cy="24" r="14"/><path d="M6 12q-6 12 0 24M42 12q6 12 0 24M15 29l3-10 3 10M16 26h4M24 19v10h3q3-2 0-5q3-3 0-5zM36 20q-4-2-4 1t4 3t-4 4"/>','Freio ABS','O freio comum costuma funcionar, mas a roda pode travar. Marque a revisão.'],
-['Pneu',A,'<path d="M12 38Q2 22 14 10M36 38Q46 22 34 10M12 38h24M16 38v4M24 38v4M32 38v4M24 16v12M24 33v1"/>','Pressão do pneu','Calibre assim que puder e veja se há furo.'],
-['Nenhuma','#46d483','<path d="M10 25l10 10L39 14"/>','Nenhuma luz acesa','Pode ser hora da revisão. Conte abaixo o que percebeu.']];
-let k=1;
-function relogio(nm,un,n){let s='<circle cx="120" cy="120" r="116" fill="#0a0c0d"/><circle cx="120" cy="120" r="108" fill="none" stroke="#5b686e" stroke-width="4"/>';for(let i=0;i<=n;i++){const a=(135+270/n*i)*Math.PI/180,q=i/n>.8;s+=`<path d="M${120+96*Math.cos(a)} ${120+96*Math.sin(a)}L${120+80*Math.cos(a)} ${120+80*Math.sin(a)}" stroke="${q?V:'#dfe7ea'}" stroke-width="5"/><text x="${120+62*Math.cos(a)}" y="${126+62*Math.sin(a)}" fill="#dfe7ea" font-size="17" text-anchor="middle" font-family="Chakra Petch,sans-serif">${un==='km/h'?i*30:i}</text>`}
-return s+`<text x="120" y="196" fill="#9aa8ad" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">${nm}</text><g class="ag"><path d="M116 134L120 34L124 134Z" fill="#ff7a1f"/></g><circle cx="120" cy="120" r="13" fill="#cfd8dc"/>`}
-$('g1').innerHTML=relogio('x1000 rpm','rpm',7);$('g2').innerHTML=relogio('km/h','km/h',7);
+['Óleo',V,'<path d="M4 22h8l4 4h12l12-8-8 18H14V26M18 26v-5h8v5M14 21h16"/><path d="M42 28q3 5 0 6q-3-1 0-6"/>','Pressão do óleo','Pare em local seguro e desligue o motor.','Pare agora',0,'Almotolia de óleo vermelha'],
+['Motor',A,'<path d="M10 18h6l4-5h12v5h5v5h5v-4h3v16h-3v-4h-5v6H18l-4-5h-4zM5 20v12M20 9h10"/>','Injeção eletrônica','Evite forçar o carro e marque um diagnóstico. Se piscar, pare.','Marque logo',1,'Vela de ignição'],
+['Bateria',V,'<path d="M6 14h36v24H6zM12 14V9h7v5M29 14V9h7v5M12 26h8M28 26h8M32 22v8"/>','Carga da bateria','O carro pode apagar no caminho. Venha logo ou chame a oficina.','Venha hoje',2,'Bateria de carro'],
+['Temperatura',V,'<path d="M24 6v22M24 10h8M24 17h8M6 38q5-5 9 0t9 0t9 0t9 0"/><circle cx="24" cy="31" r="5"/>','Motor quente','Pare e desligue. Não abra o reservatório com o motor quente.','Pare agora',3,'Radiador'],
+['Freio',V,'<circle cx="24" cy="24" r="13"/><path d="M7 12q-6 12 0 24M41 12q6 12 0 24M24 16v10M24 31v1"/>','Sistema de freio','Veja se o freio de mão está solto. Se a luz continuar, não rode.','Não rode',4,'Disco de freio com pinça vermelha'],
+['ABS',A,'<circle cx="24" cy="24" r="14"/><path d="M6 12q-6 12 0 24M42 12q6 12 0 24M15 29l3-10 3 10M16 26h4M24 19v10h3q3-2 0-5q3-3 0-5zM36 20q-4-2-4 1t4 3t-4 4"/>','Freio ABS','O freio comum costuma funcionar, mas a roda pode travar. Marque a revisão.','Marque logo',5,'Roda completa'],
+['Pneu',A,'<path d="M12 38Q2 22 14 10M36 38Q46 22 34 10M12 38h24M16 38v4M24 38v4M32 38v4M24 16v12M24 33v1"/>','Pressão do pneu','Calibre assim que puder e veja se há furo.','Calibre hoje',6,'Pneu'],
+['Nenhuma',G,'<path d="M10 25l10 10L39 14"/>','Nenhuma luz acesa','Pode ser hora da revisão. Conte o que percebeu e a oficina responde.','Revisão',7,'Duas chaves de boca cruzadas']];
+let k=4,vez=0;const calmo=matchMedia('(prefers-reduced-motion:reduce)');
 $('l').innerHTML=L.map((x,i)=>`<button type="button" data-i="${i}" style="--k:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${x[2]}</svg>${x[0]}</button>`).join('');
+function troca(){const p=$('p');p.style.backgroundPosition=`${L[k][6]%2*100}% ${(L[k][6]>>1)*33.3333}%`;p.setAttribute('aria-label',L[k][7])}
+function texto(){const c=$('c').value.trim(),s=$('s').value;
+  const m='Olá! '+(k===7?'Quero uma revisão.':'Acendeu a luz no painel: '+L[k][3].toLowerCase()+'.')+(c?'\nCarro: '+c:'')+(s?'\nTambém percebi: '+s.toLowerCase():'')+'\nQuando posso levar?';
+  $('m').textContent=m;$('z').href='https://wa.me/5596991643835?text='+encodeURIComponent(m)}
 function pinta(){const x=L[k];[...$('l').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
-  $('d').innerHTML=`<b>${x[3]}</b>${x[4]}`;const para=x[1]===V;
-  $('g1').querySelector('.ag').style.transform=`rotate(${para?-135:-90}deg)`;$('g2').querySelector('.ag').style.transform=`rotate(${para?-135:k===7?0:-60}deg)`;
-  const c=$('c').value.trim(),s=$('s').value;
-  $('z').href='https://wa.me/5596991643835?text='+encodeURIComponent('Olá! '+(k===7?'Quero uma revisão.':'Acendeu a luz no painel: '+x[3].toLowerCase()+'.')+(c?'\nCarro: '+c:'')+(s?'\nTambém percebi: '+s.toLowerCase():'')+'\nQuando posso levar?')}
-$('l').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;pinta()}};$('c').oninput=pinta;$('s').onchange=pinta;pinta();
+  $('d').innerHTML=`<span class="sel" style="--k:${x[1]}">${x[5]}</span><b class="t">${x[3]}</b><p>${x[4]}</p>`;texto()}
+$('l').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.i===k)return;k=+b.dataset.i;pinta();const p=$('p'),v=++vez;
+  if(calmo.matches)return troca();p.className='peca sai';setTimeout(()=>{if(v!==vez)return;troca();p.className='peca entra'},240)};
+$('c').oninput=texto;$('s').onchange=texto;troca();pinta();
 }
 </script>
 </body>
